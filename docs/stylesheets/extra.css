@@ -45,10 +45,10 @@ body {
 
 /* Left navigation — tighter spacing between menu items (modern theme default: gap .2rem, padding .35rem) */
 .md-nav--primary .md-nav__list {
-  gap: .05rem;
+  gap: .1rem;
 }
 
 .md-nav--primary .md-nav__link {
-  padding-top: .15rem;
-  padding-bottom: .15rem;
+  padding-top: .22rem;
+  padding-bottom: .22rem;
 }
