@@ -3,7 +3,7 @@ site_url: !ENV READTHEDOCS_CANONICAL_URL
 
 theme:
   name: material
-  variant: classic
+  variant: modern
   font:
     text: Google Sans
     code: Google Sans Code
