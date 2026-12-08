@@ -28,7 +28,7 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or
 
     **Remarks** : 12 nodes
 
-    <!-- TODO(el9): confirm the queue name and fill in ncpus/mem per node from pbsnodes -av. -->
+    <!-- TODO(el9): fill in ncpus/mem per node from pbsnodes -av. (Queue name confirmed: qstat -Q on tem-login01-el9, 2026-12-08.) -->
 
 ---
 
@@ -46,7 +46,7 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or
 
     **Remarks** : 12 nodes, 12 physical GPUs — 20 schedulable GPUs (4 × 96GB + 16 × 48GB MIG instances)
 
-    <!-- TODO(el9): confirm the queue name and fill in ncpus/mem per node from pbsnodes -av. tem-gpu01–04 are on hold with MIG off (PLAN M5-14); update this when they are partitioned too. -->
+    <!-- TODO(el9): fill in ncpus/mem per node from pbsnodes -av. (Queue name confirmed: qstat -Q, 2026-12-08.) tem-gpu01–04 are on hold with MIG off (PLAN M5-14); update this when they are partitioned too. -->
 
 ---
 
