@@ -1,6 +1,6 @@
 # Environment Modules
 
-<!-- TODO(el9): every "Example" output on this page still lists the al9 module names (versions, cuda-11.8/12.6, intel-compiler-2024.0.2). Replace them with real `module` output from tem-login01-el9. -->
+<!-- TODO(el9): `module avail` below is real tem-vm output (tem-login01-el9, 2026-12-08). The other examples (overview, keyword, spider, show, help, list after load) were adapted to the el9 module names by hand — replace them with real output, especially `module show` (depends_on list) and `module list` after loading RELION. -->
 
 ## Overview
 
@@ -25,7 +25,7 @@ This includes easily adding or removing directories from the PATH environment va
     ```bash
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/12.6   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-12.6 
+      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
 
     ```
 
@@ -43,50 +43,41 @@ This includes easily adding or removing directories from the PATH environment va
 
     ```bash
     $> module avail
-    --------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/applications ----------------------------
-    apps/aretomo/1.3.4/gpu/cuda-11.8                       apps/pyem/0.65
-    apps/aretomo2/1.1.2/gpu/cuda-11.8                      apps/relion/4.0.1/cpu/gcc-11.5.0
-    apps/aretomo2/1.1.2/gpu/cuda-12.6               (D)    apps/relion/4.0.1/cpu/intel-compiler-2024.0.2 (D)
-    apps/aretomo3/2.0.3/gpu/cuda-11.8                      apps/relion/4.0.1/gpu/cuda-11.8
-    apps/aretomo3/2.0.3/gpu/cuda-12.6               (D)    apps/relion/4.0.1/gpu/cuda-12.6               (D)
-    apps/cistem/1.0.0/cpu/gcc-11.5.0                       apps/relion/5.0.0/cpu/gcc-11.5.0
-    apps/cryolo/1.9.9/gpu/cuda-11.x                        apps/relion/5.0.0/cpu/intel-compiler-2024.0.2 (D)
-    apps/ctffind/4.1.14/cpu/gcc-11.5.0                     apps/relion/5.0.0/gpu/cuda-11.8
-    apps/ctffind/4.1.14/cpu/intel-compiler-2024.0.2 (D)    apps/relion/5.0.0/gpu/cuda-12.6               (D)
-    apps/emrna/1.5/gpu/cuda-11.1                           apps/resmap/1.1.4
-    apps/eternafold/1.3.1/cpu/gcc-11.5.0                   apps/summovie/1.0.2
-    apps/gctffind/1.0.0/gpu/cuda-11.8                      apps/topaz/0.2.5/gpu/cuda-11.8
-    apps/gctffind/1.0.0/gpu/cuda-12.6               (D)    apps/topaz/0.2.5/gpu/cuda-12.4                (D)
-    apps/imod/5.1.1/gpu/cuda-12.6                          apps/topaz/0.2.5_filaments/gpu/cuda-11.8
-    apps/isonet/0.2.1/gpu/cuda-12.5                        apps/topaz/0.2.5_filaments/gpu/cuda-12.4      (D)
-    apps/isonet/0.3/gpu/cuda-12.5                          apps/topaz/0.3.1/gpu/cuda-11.8
-    apps/motioncor2/1.6.4/gpu/cuda-11.8                    apps/topaz/0.3.1/gpu/cuda-12.4                (D)
-    apps/motioncor3/1.1.1/gpu/cuda-11.8                    apps/unblur/1.0.2
-    apps/motioncor3/1.1.1/gpu/cuda-12.6             (D)
 
-    ------------------------------ /tem/el9/system/lmod/9.4.5/modulefiles/virtual ------------------------------
-    miniconda3/py312_25.1.1-2
+    ---------------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/compiler -----------------------------------------
+       gcc/11.5.0                            intel/debugger/2026.2.0           intel/intel_ippcp_intel64/2026.2    intel/tcm/1.6
+       intel/ccl/2022.2.0                    intel/dev-utilities/2026.2.0      intel/libfabric/2.6.13              intel/umf/1.2.0
+       intel/compiler-intel-llvm/2026.2.0    intel/dnnl/3.13.2                 intel/mkl/2026.2                    intel/vtune/2026.6
+       intel/compiler-rt/2026.2.0            intel/dpl/2022.14                 intel/mpi/2021.19
+       intel/compiler/2026.2.0               intel/intel_ipp_intel64/2026.1    intel/tbb/2023.2
 
-    --------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/acceleration ----------------------------
-    cuda/11.8    cuda/12.6 (D)
+    ------------------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/mpi -------------------------------------------
+       openmpi/5.0.3/gcc-11.5.0    openmpi/5.0.3/intel-compiler-2026.2.0 (D)
 
-    -------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/mpi --------------------------------
-    openmpi/5.0.3/gcc-11.5.0    openmpi/5.0.3/intel-compiler-2024.0.2 (D)
+    -------------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/acceleration ---------------------------------------
+       cuda/12.8    cuda/13.5 (D)
 
-    ----------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/compiler ------------------------------
-    gcc/11.5.0                      intel/dnnl/3.3.0                    intel/itac/2022.0
-    intel/advisor/2024.0            intel/dpct/2024.0.0                 intel/mkl/2024.0
-    intel/ccl/2021.11.2             intel/dpl/2022.3                    intel/mkl32/2024.0
-    intel/compiler-rt/2024.0.2      intel/ifort/2024.0.2                intel/mpi/2021.11
-    intel/compiler-rt32/2024.0.2    intel/ifort32/2024.0.2              intel/oclfpga/2024.0.0
-    intel/compiler/2024.0.2         intel/inspector/2024.0              intel/tbb/2021.11
-    intel/compiler32/2024.0.2       intel/intel_ipp_ia32/2021.10        intel/tbb32/2021.11
-    intel/dal/2024.0.0              intel/intel_ipp_intel64/2021.10     intel/vtune/2024.0
-    intel/debugger/2024.0.0         intel/intel_ippcp_ia32/2021.9
-    intel/dev-utilities/2024.0.0    intel/intel_ippcp_intel64/2021.9
+    ----------------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/virtual -----------------------------------------
+       miniconda3/py312_26.9.4-0
 
-    Where:
-    D:  Default Module
+    -------------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/applications ---------------------------------------
+       apps/aretomo2/1.1.3/gpu/cuda-12.8           apps/relion/4.0.1/cpu/intel-compiler-2026.2.0 (D)
+       apps/aretomo2/1.1.3/gpu/cuda-13.5    (D)    apps/relion/4.0.1/gpu/cuda-12.8
+       apps/aretomo3/2.3.3/gpu/cuda-12.8           apps/relion/4.0.1/gpu/cuda-13.5               (D)
+       apps/aretomo3/2.3.3/gpu/cuda-13.5    (D)    apps/relion/5.0.1/cpu/gcc-11.5.0
+       apps/cistem/1.0.0/cpu/gcc-11.5.0            apps/relion/5.0.1/cpu/intel-compiler-2026.2.0 (D)
+       apps/cryodrgn/4.3.1/gpu/cuda-13.x           apps/relion/5.0.1/gpu/cuda-12.8
+       apps/ctffind/4.1.14/cpu/gcc-11.5.0          apps/relion/5.0.1/gpu/cuda-13.5               (D)
+       apps/deepemhancer/0.18/gpu/cuda-12.x        apps/resmap/1.1.4
+       apps/gctffind/1.2.6/gpu/cuda-12.8           apps/summovie/1.0.2
+       apps/gctffind/1.2.6/gpu/cuda-13.5    (D)    apps/topaz/0.2.5/gpu/cuda-12.8
+       apps/motioncor3/1.2.4/gpu/cuda-12.8         apps/topaz/0.2.5_filaments/gpu/cuda-12.8
+       apps/motioncor3/1.2.4/gpu/cuda-13.5  (D)    apps/topaz/0.3.1/gpu/cuda-12.8
+       apps/pyem/0.69                              apps/topaz/0.3.21/gpu/cuda-12.8
+       apps/relion/4.0.1/cpu/gcc-11.5.0            apps/unblur/1.0.2
+
+      Where:
+       D:  Default Module
 
     If the avail list is too long consider trying:
 
@@ -109,41 +100,37 @@ This includes easily adding or removing directories from the PATH environment va
 
     ```bash
     $> module overview
-    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/applications -------------
-    apps/aretomo/1.3.4/gpu    (1)   apps/motioncor3/1.1.1/gpu      (2)
-    apps/aretomo2/1.1.2/gpu   (2)   apps/pyem                      (1)
-    apps/aretomo3/2.0.3/gpu   (2)   apps/relion/4.0.1/cpu          (2)
-    apps/cistem/1.0.0/cpu     (1)   apps/relion/4.0.1/gpu          (2)
-    apps/cryolo/1.9.9/gpu     (1)   apps/relion/5.0.0/cpu          (2)
-    apps/ctffind/4.1.14/cpu   (2)   apps/relion/5.0.0/gpu          (2)
-    apps/emrna/1.5/gpu        (1)   apps/resmap                    (1)
-    apps/eternafold/1.3.1/cpu (1)   apps/summovie                  (1)
-    apps/gctffind/1.0.0/gpu   (2)   apps/topaz/0.2.5/gpu           (2)
-    apps/imod/5.1.1/gpu       (1)   apps/topaz/0.2.5_filaments/gpu (2)
-    apps/isonet/0.2.1/gpu     (1)   apps/topaz/0.3.1/gpu           (2)
-    apps/isonet/0.3/gpu       (1)   apps/unblur                    (1)
-    apps/motioncor2/1.6.4/gpu (1)
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/compiler ------------
+    gcc                       (1)   intel/intel_ipp_intel64   (1)
+    intel/ccl                 (1)   intel/intel_ippcp_intel64 (1)
+    intel/compiler            (1)   intel/libfabric           (1)
+    intel/compiler-intel-llvm (1)   intel/mkl                 (1)
+    intel/compiler-rt         (1)   intel/mpi                 (1)
+    intel/debugger            (1)   intel/tbb                 (1)
+    intel/dev-utilities       (1)   intel/tcm                 (1)
+    intel/dnnl                (1)   intel/umf                 (1)
+    intel/dpl                 (1)   intel/vtune               (1)
 
-    --------------- /tem/el9/system/lmod/9.4.5/modulefiles/virtual ---------------
-    miniconda3 (1)
-
-    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/acceleration -------------
-    cuda (2)
-
-    ----------------- /tem/el9/system/lmod/9.4.5/modulefiles/mpi -----------------
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/mpi ------------
     openmpi/5.0.3 (2)
 
-    -------------- /tem/el9/system/lmod/9.4.5/modulefiles/compiler ---------------
-    gcc                 (1)   intel/dnnl                (1)   intel/itac    (1)
-    intel/advisor       (1)   intel/dpct                (1)   intel/mkl     (1)
-    intel/ccl           (1)   intel/dpl                 (1)   intel/mkl32   (1)
-    intel/compiler-rt   (1)   intel/ifort               (1)   intel/mpi     (1)
-    intel/compiler-rt32 (1)   intel/ifort32             (1)   intel/oclfpga (1)
-    intel/compiler      (1)   intel/inspector           (1)   intel/tbb     (1)
-    intel/compiler32    (1)   intel/intel_ipp_ia32      (1)   intel/tbb32   (1)
-    intel/dal           (1)   intel/intel_ipp_intel64   (1)   intel/vtune   (1)
-    intel/debugger      (1)   intel/intel_ippcp_ia32    (1)
-    intel/dev-utilities (1)   intel/intel_ippcp_intel64 (1)
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/acceleration ------------
+    cuda (2)
+
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/virtual ------------
+    miniconda3 (1)
+
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/applications ------------
+    apps/aretomo2/1.1.3/gpu        (2)   apps/relion/4.0.1/gpu          (2)
+    apps/aretomo3/2.3.3/gpu        (2)   apps/relion/5.0.1/cpu          (2)
+    apps/cistem/1.0.0/cpu          (1)   apps/relion/5.0.1/gpu          (2)
+    apps/cryodrgn/4.3.1/gpu        (1)   apps/resmap                    (1)
+    apps/ctffind/4.1.14/cpu        (1)   apps/summovie                  (1)
+    apps/deepemhancer/0.18/gpu     (1)   apps/topaz/0.2.5/gpu           (1)
+    apps/gctffind/1.2.6/gpu        (2)   apps/topaz/0.2.5_filaments/gpu (1)
+    apps/motioncor3/1.2.4/gpu      (2)   apps/topaz/0.3.1/gpu           (1)
+    apps/pyem                      (1)   apps/topaz/0.3.21/gpu          (1)
+    apps/relion/4.0.1/cpu          (2)   apps/unblur                    (1)
     ```
 
 ## Searching modules
@@ -163,7 +150,7 @@ This includes easily adding or removing directories from the PATH environment va
     -----------------------------------------------------------
     The following modules match your search criteria: "nvidia"
     -----------------------------------------------------------
-    cuda: cuda/11.8, cuda/12.6
+    cuda: cuda/12.8, cuda/13.5
         NVIDIA CUDA
     -----------------------------------------------------------
     To learn more about a package execute:
@@ -193,15 +180,15 @@ This includes easily adding or removing directories from the PATH environment va
         Description:
         NVIDIA CUDA
         Versions:
-            cuda/11.8
-            cuda/12.6
+            cuda/12.8
+            cuda/13.5
     ------------------------------------------------------------------
     For detailed information about a specific "cuda" package 
     (including how to load the modules) use the module's full name.
     Note that names that have a trailing (E) are extensions provided 
     by other modules.
     For example:
-        $ module spider cuda/12.6
+        $ module spider cuda/13.5
     ------------------------------------------------------------------
     ```
 
@@ -218,12 +205,12 @@ There are several ways to use the show sub-command to view a modulefile's conten
 === ":material-alpha-e-box-outline: Example"
 
     ```bash
-    $> module show apps/relion/5.0.0/gpu/cuda-12.6
+    $> module show apps/relion/5.0.1/gpu/cuda-13.5
     ------------------------------------------------------------------------------
-    /tem/el9/system/lmod/9.4.5/modulefiles/applications/apps/relion/5.0.0/gpu/cuda-12.6.lua:
+    /tem/el9/system/lmod/9.4.5/modulefiles/applications/apps/relion/5.0.1/gpu/cuda-13.5.lua:
     ------------------------------------------------------------------------------
     help([[
-    Relion version 5.0.0 built on top of GPU build tools:
+    Relion version 5.0.1 built on top of GPU build tools:
     RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on) is 
     a stand-alone computer program that employs an empirical Bayesian approach to refinement of
     (multiple) 3D reconstructions or 2D class averages in electron cryo-microscopy.
@@ -232,17 +219,17 @@ There are several ways to use the show sub-command to view a modulefile's conten
 
     ]])
     whatis("Name:         RELION")
-    whatis("Version:      5.0.0 on top of GPU build tools")
+    whatis("Version:      5.0.1 on top of GPU build tools")
     whatis("Description:  RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)")
     whatis("URL:          https://relion.readthedocs.io/")
     whatis("Categories:   Cryo-EM, Cryo-ET, data analysis, MPI")
     whatis("Keywords:     RHEL9, data analysis, GPU build tools")
-    depends_on("miniconda3/py312_25.1.1-2")
+    depends_on("miniconda3/py312_26.9.4-0")
     depends_on("gcc/11.5.0")
-    depends_on("cuda/12.6")
+    depends_on("cuda/13.5")
     depends_on("openmpi/5.0.3/gcc-11.5.0")
-    prepend_path("PATH","/tem/el9/applications/relion-5.0.0-gpu-cuda-12.6/bin")
-    prepend_path("LD_LIBRARY_PATH","/tem/el9/applications/relion-5.0.0-gpu-cuda-12.6/lib")
+    prepend_path("PATH","/tem/el9/applications/relion-5.0.1-gpu-cuda-13.5/bin")
+    prepend_path("LD_LIBRARY_PATH","/tem/el9/applications/relion-5.0.1-gpu-cuda-13.5/lib")
     setenv("LANG","en_US.UTF-8")
     setenv("TORCH_HOME","~/.cache/torch")
     setenv("RELION_QUEUE_USE","yes")
@@ -274,9 +261,9 @@ Modulefiles can contain help messages. To access a modulefile's help:
 === ":material-alpha-e-box-outline: Example"
 
     ```bash
-    $> module help apps/relion/5.0.0/gpu/cuda-12.6
-    ----------------- Module Specific Help for "apps/relion/5.0.0/gpu/cuda-12.6" -----------------
-    Relion version 5.0.0 built on top of GPU build tools:
+    $> module help apps/relion/5.0.1/gpu/cuda-13.5
+    ----------------- Module Specific Help for "apps/relion/5.0.1/gpu/cuda-13.5" -----------------
+    Relion version 5.0.1 built on top of GPU build tools:
     RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on) is a stand-alone 
     computer program that employs an empirical Bayesian approach to refinement of 
     (multiple) 3D reconstructions or 2D class averages in electron cryo-microscopy.
@@ -298,10 +285,10 @@ Modulefiles can contain help messages. To access a modulefile's help:
     ```bash
     $> module list
     No modules loaded
-    $> module load apps/relion/4.0.1/gpu/cuda-12.6
+    $> module load apps/relion/4.0.1/gpu/cuda-13.5
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/12.6   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-12.6 
+      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
     ```
 
 ## Unloading modules
@@ -319,8 +306,8 @@ Modulefiles can contain help messages. To access a modulefile's help:
     ```bash
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/12.6   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-12.6 
-    $> module unload apps/relion/4.0.1/gpu/cuda-12.6
+      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
+    $> module unload apps/relion/4.0.1/gpu/cuda-13.5
     $> module list
     No modules loaded
     ```
@@ -340,7 +327,7 @@ Modulefiles can contain help messages. To access a modulefile's help:
     ```bash
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/12.6   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-12.6 
+      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
     $> module purge
     $> module list
     No modules loaded

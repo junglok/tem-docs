@@ -1,6 +1,6 @@
 # Relion
 
-<!-- TODO(el9): module names below are from al9 (RELION 5.0.0, cuda-11.8/12.6, intel-compiler-2024.0.2). tem-vm has RELION 5.0.1 and 4.0.1 in GNU, INTEL and GPU (CUDA 12.8, 13.5) variants — replace with real `module avail apps/relion` output. -->
+<!-- TODO(el9): the `module keyword relion` and `module list` outputs below were adapted by hand from `module avail` (tem-login01-el9, 2026-12-08) — replace with real output. -->
 
 RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stand-alone program that uses an empirical Bayesian approach to refine 3D reconstructions or 2D class averages in electron cryo-microscopy (cryo-EM).
 
@@ -14,16 +14,16 @@ RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stan
     The following modules match your search criteria: "relion"
     ------------------------------------------------------------------------------------------------------------
 
-    apps/relion/4.0.1/cpu: apps/relion/4.0.1/cpu/gcc-11.5.0, apps/relion/4.0.1/cpu/intel-compiler-2024.0.2
+    apps/relion/4.0.1/cpu: apps/relion/4.0.1/cpu/gcc-11.5.0, apps/relion/4.0.1/cpu/intel-compiler-2026.2.0
         RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
 
-    apps/relion/4.0.1/gpu: apps/relion/4.0.1/gpu/cuda-11.8, apps/relion/4.0.1/gpu/cuda-12.6
+    apps/relion/4.0.1/gpu: apps/relion/4.0.1/gpu/cuda-12.8, apps/relion/4.0.1/gpu/cuda-13.5
         RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
 
-    apps/relion/5.0.0/cpu: apps/relion/5.0.0/cpu/gcc-11.5.0, apps/relion/5.0.0/cpu/intel-compiler-2024.0.2
+    apps/relion/5.0.1/cpu: apps/relion/5.0.1/cpu/gcc-11.5.0, apps/relion/5.0.1/cpu/intel-compiler-2026.2.0
         RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
 
-    apps/relion/5.0.0/gpu: apps/relion/5.0.0/gpu/cuda-11.8, apps/relion/5.0.0/gpu/cuda-12.6
+    apps/relion/5.0.1/gpu: apps/relion/5.0.1/gpu/cuda-12.8, apps/relion/5.0.1/gpu/cuda-13.5
         RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
 
     ------------------------------------------------------------------------------------------------------------
@@ -39,17 +39,17 @@ RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stan
     ------------------------------------------------------------------------------------------------------------
     ```
 
-    This shows relion-related module paths (e.g., apps/relion/5.0.0/cpu/intel-compiler-2024.0.2, a module for Relion 5.0.0 built with the Intel compiler),
+    This shows relion-related module paths (e.g., apps/relion/5.0.1/cpu/intel-compiler-2026.2.0, a module for Relion 5.0.1 built with the Intel compiler),
     with different Relion versions and variants depending on the underlying architecture (x86 or CUDA).
 
 2. Load the environment module of relion which you want to use.
 
     ``` bash
-    $> module load apps/relion/4.0.1/gpu/cuda-12.6
+    $> module load apps/relion/4.0.1/gpu/cuda-13.5
     $> module list
 
     Currently Loaded Modules:
-        1) gcc/11.5.0   2) cuda/12.6   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-12.6
+        1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5
 
     ```
 
@@ -59,7 +59,7 @@ RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stan
 
     ``` bash
     $> which relion
-    /tem/el9/applications/relion-4.0.1-gpu-cuda-12.6/bin/relion
+    /tem/el9/applications/relion-4.0.1-gpu-cuda-13.5/bin/relion
     ```
 
 4. Run relion (assuming X11 forwarding is enabled)
@@ -134,7 +134,7 @@ cd $PBS_O_WORKDIR
 ###########################################################
 
 ### Run:
-module load apps/relion/4.0.1/gpu/cuda-12.6
+module load apps/relion/4.0.1/gpu/cuda-13.5
 mpirun --mca btl tcp,self --mca btl_tcp_port_min_v4 32768 --mca btl_tcp_port_range_v4 32768 -n XXXmpinodesXXX --map-by node:OVERSUBSCRIBE --machinefile $PBS_NODEFILE XXXcommandXXX
 
 echo "Done!"

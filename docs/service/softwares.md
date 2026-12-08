@@ -27,12 +27,15 @@
 * Description : Compiler collection for generating optimized executables. The el9 nodes have AMD CPUs, so Intel-compiled programs on this cluster are built for the AVX2 instruction set (`-march=core-avx2`) rather than Intel-only targets.
 * URL : [https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html)
 
-<!-- TODO(el9): list the real intel/* modules of oneAPI 2026.2.0 (module avail intel). -->
 ???+ note "ModulePaths for Intel Compiler"
 
     ```bash
-    intel/compiler/2026.2.0
-    ...
+    intel/ccl/2022.2.0                  intel/dnnl/3.13.2                   intel/mkl/2026.2
+    intel/compiler-intel-llvm/2026.2.0  intel/dpl/2022.14                   intel/mpi/2021.19
+    intel/compiler-rt/2026.2.0          intel/intel_ipp_intel64/2026.1      intel/tbb/2023.2
+    intel/compiler/2026.2.0             intel/intel_ippcp_intel64/2026.2    intel/tcm/1.6
+    intel/debugger/2026.2.0             intel/libfabric/2.6.13              intel/umf/1.2.0
+    intel/dev-utilities/2026.2.0                                            intel/vtune/2026.6
     ```
 
 ## Environment Modules
@@ -53,12 +56,11 @@
 * Description : An open source Message Passing Interface implementation that is developed and maintained by a consortium of academic, research, and industry partners.
 * URL : [https://www.open-mpi.org](https://www.open-mpi.org)
 
-<!-- TODO(el9): confirm the Intel OpenMPI module name (oneAPI 2026.2.0). -->
 ???+ note "ModulePaths for MPI"
 
     ```bash
     openmpi/5.0.3/gcc-11.5.0
-    openmpi/5.0.3/intel-compiler-<version>
+    openmpi/5.0.3/intel-compiler-2026.2.0
     ```
 
 ## Virtual Environments
@@ -83,5 +85,5 @@
 
     ```bash
     cuda/12.8
-    cuda/13.5
+    cuda/13.5    (default)
     ```

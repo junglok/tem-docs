@@ -1,8 +1,6 @@
 # TEM Data Analysis Tools
 
-<!-- TODO(el9): module names were derived from automation-9 inventories/tem-vm/group_vars/all/apps.yml and the role naming patterns. Check them against `module avail` on tem-login01-el9 — especially the RELION intel-compiler version, the gctffind/motioncor3/relion CUDA suffixes, and the deepEMhancer/cryoDRGN cuda-*.x labels. -->
-
-GPU builds come in two CUDA flavours, **12.8** and **13.5**. Both run on the el9 GPU nodes (NVIDIA RTX PRO 6000 Blackwell); if a program misbehaves with one, try the other.
+GPU builds come in two CUDA flavours, **12.8** and **13.5** (the default when you load a module without the full name). Both run on the el9 GPU nodes (NVIDIA RTX PRO 6000 Blackwell); if a program misbehaves with one, try the other.
 
 ## **AreTomo**
 
@@ -263,11 +261,11 @@ TBD
 
     ```bash
     apps/relion/4.0.1/cpu/gcc-11.5.0
-    apps/relion/4.0.1/cpu/intel-compiler-<version>
+    apps/relion/4.0.1/cpu/intel-compiler-2026.2.0
     apps/relion/4.0.1/gpu/cuda-12.8
     apps/relion/4.0.1/gpu/cuda-13.5
     apps/relion/5.0.1/cpu/gcc-11.5.0
-    apps/relion/5.0.1/cpu/intel-compiler-<version>
+    apps/relion/5.0.1/cpu/intel-compiler-2026.2.0
     apps/relion/5.0.1/gpu/cuda-12.8
     apps/relion/5.0.1/gpu/cuda-13.5
     ```
