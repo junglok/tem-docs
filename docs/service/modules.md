@@ -1,6 +1,6 @@
 # Environment Modules
 
-<!-- `module avail` and `module show` below are real tem-vm output (tem-login01-el9, 2026-12-08); `module overview` and `module help` were derived from them. `module list` after loading RELION is real output too. TODO(el9): `module keyword nvidia` and `module spider cuda` were adapted by hand — replace with real output. -->
+<!-- `module avail` and `module show` below are real tem-vm output (tem-login01-el9, 2026-12-08); `module overview` and `module help` were derived from them. `module list` after loading RELION is real output too. `module keyword cuda` is real output as well. TODO(el9): `module spider cuda` was adapted by hand — replace with real output. -->
 
 ## Overview
 
@@ -146,20 +146,53 @@ This includes easily adding or removing directories from the PATH environment va
 === ":material-alpha-e-box-outline: Example"
 
     ```bash
-    $> module keyword nvidia
-    -----------------------------------------------------------
-    The following modules match your search criteria: "nvidia"
-    -----------------------------------------------------------
-    cuda: cuda/12.8, cuda/13.5
+    $> module keyword cuda
+    -------------------------------------------------------------------------------------------------------------------------------
+
+    The following modules match your search criteria: "cuda"
+    -------------------------------------------------------------------------------------------------------------------------------
+
+      apps/aretomo2/1.1.3/gpu: apps/aretomo2/1.1.3/gpu/cuda-12.8, apps/aretomo2/1.1.3/gpu/cuda-13.5
+        Alignment and Reconstruction for Electron Tomography
+
+      apps/aretomo3/2.3.3/gpu: apps/aretomo3/2.3.3/gpu/cuda-12.8, apps/aretomo3/2.3.3/gpu/cuda-13.5
+        Alignment and Reconstruction for Electron Tomography
+
+      apps/cryodrgn/4.3.1/gpu: apps/cryodrgn/4.3.1/gpu/cuda-13.x
+        cryodrgn
+
+      apps/deepemhancer/0.18/gpu: apps/deepemhancer/0.18/gpu/cuda-12.x
+        deepEMhancer
+
+      apps/topaz/0.2.5/gpu: apps/topaz/0.2.5/gpu/cuda-12.8
+        Topaz
+
+      apps/topaz/0.2.5_filaments/gpu: apps/topaz/0.2.5_filaments/gpu/cuda-12.8
+        Topaz
+
+      apps/topaz/0.3.1/gpu: apps/topaz/0.3.1/gpu/cuda-12.8
+        Topaz
+
+      apps/topaz/0.3.21/gpu: apps/topaz/0.3.21/gpu/cuda-12.8
+        Topaz
+
+      cuda: cuda/12.8, cuda/13.5
         NVIDIA CUDA
-    -----------------------------------------------------------
+
+    -------------------------------------------------------------------------------------------------------------------------------
+
     To learn more about a package execute:
-    $ module spider Foo
+
+       $ module spider Foo
+
     where "Foo" is the name of a module.
+
     To find detailed information about a particular package you
     must specify the version if there is more than one version:
-    $ module spider Foo/11.1
-    -----------------------------------------------------------
+
+       $ module spider Foo/11.1
+
+    -------------------------------------------------------------------------------------------------------------------------------
     ```
 
 * Spider command: another way to search for modules is the "module spider" command, which searches the entire list of possible modules. 
