@@ -318,7 +318,7 @@ TBD
 ## **Topaz for CryoSPARC**
 
 **Description**
-> A pipeline for particle detection in cryo-electron microscopy images, using convolutional neural networks trained on positive and unlabeled examples. Topaz also includes deep-learning-based micrograph denoising methods. This module runs on Python 3.6.
+> A pipeline for particle detection in cryo-electron microscopy images, using convolutional neural networks trained on positive and unlabeled examples. Topaz also includes deep-learning-based micrograph denoising methods. This build (Topaz 0.2.5a) is set up for the Topaz jobs in CryoSPARC (Topaz Train, Topaz Cross Validation, Topaz Extract and Topaz Denoise).
 
 **URL**
 > [https://guide.cryosparc.com/processing-data/all-job-types-in-cryosparc/deep-picking/topaz](https://guide.cryosparc.com/processing-data/all-job-types-in-cryosparc/deep-picking/topaz)
@@ -326,11 +326,20 @@ TBD
 ???+ note "ModulePaths for Topaz (for CryoSPARC)"
 
     ```bash
-    apps/topaz/0.2.5a/gpu/cuda-11.3
+    apps/topaz/0.2.5a/gpu/cuda-12.8
     ```
 
-!!! warning "Not yet available on the el9 cluster"
-    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+???+ tip "Using Topaz in CryoSPARC"
+
+    CryoSPARC does not load modules. Instead, give the Topaz jobs the path of the wrapper script that comes with this module. To print the path, run:
+
+    ```bash
+    module load apps/topaz/0.2.5a/gpu/cuda-12.8
+    echo $TOPAZ_CRYOSPARC_EXE
+    ```
+
+    Enter this path in the **Path to Topaz executable** parameter of each Topaz job. Alternatively, set it once as a project-level default: in the projects view, select the project and set the path under **Project Level Parameters** in the sidebar.
+    Running `$TOPAZ_CRYOSPARC_EXE --version` should print `TOPAZ 0.2.5a`.
 
 ## **Topaz for Picking Filaments**
 
