@@ -269,16 +269,28 @@ Now open your browser (Chrome/Firefox/Safari recommended) and go to [http://loca
 #### Using Putty
 
 - Open `PuTTy Configuration` dialog box.
-- `PuTTy Configuration` -> `Session` : Load a SSH session to connect tem-login0[1|2]-el9.sdfarm.kr login node with the known <ssh_port>.
+- `PuTTy Configuration` -> `Session` : Load a SSH session to connect tem-login0[1|2]-el9.sdfarm.kr login node with the known `<ssh_port>`.
 - `PuTTy Configuration` -> `Connection` -> `SSH` -> `Tunnels` : Set a forwarded port binding option and add the entry.
 
-!!! note
-
-    Use **tem-login0[1|2]-el9.gsdc.internal:CRYOSPARC_BASE_PORT** for the 'Destination' field. 
-
-
-<!-- TODO(el9): retake this screenshot with tem-login0N-el9 names. -->
 ![putty-tunnel](../images/putty-tunnel-al9.jpg)
+
+!!! note "Values for the el9 cluster"
+
+    The screenshot above was taken on the al9 cluster, so its host names (`tem-[cs|ui]-al9.sdfarm.kr`) differ from el9. Fill in the fields as follows.
+    Use the login node your CryoSPARC instance runs on: `tem-login01-el9` or `tem-login02-el9`.
+
+    | Screen | Field | Value |
+    |--------|-------|-------|
+    | **Session** | Host Name (or IP address) | `tem-login01-el9.sdfarm.kr` or `tem-login02-el9.sdfarm.kr` |
+    | **Session** | Port | `<ssh_port>` (given in your account approval notice) |
+    | **Session** | Connection type | `SSH` |
+    | **Connection → SSH → Tunnels** | Source port | `39500` (or another free port on your computer) |
+    | **Connection → SSH → Tunnels** | Destination | `tem-login01-el9.gsdc.internal:<CRYOSPARC_BASE_PORT>` or `tem-login02-el9.gsdc.internal:<CRYOSPARC_BASE_PORT>` |
+    | **Connection → SSH → Tunnels** | Options | `Local`, `Auto` — then click **Add** |
+
+    After **Add**, the forwarded ports list shows `L39500  tem-login0N-el9.gsdc.internal:<CRYOSPARC_BASE_PORT>`. Save the session, then click **Open** and log in with your password and OTP.
+
+    Note the two host names: the session host is the external login address (`*.sdfarm.kr`), while the tunnel destination is the same node's internal name (`*.gsdc.internal`).
 
 Now open your browser (Chrome/Firefox/Safari recommended) and go to [http://localhost:39500](http://localhost:39500). 
 You should see the CryoSPARC login page.
