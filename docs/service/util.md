@@ -16,34 +16,36 @@ $> which cluster.quota
 
 ### **Basic usage**
 
-<!-- TODO(el9): replace this example with real tem-vm output (cluster.quota --no-color on tem-login01-el9). The tool still prints the al9 guide URL — automation-9 tools/cluster.quota needs the el9 URL for tem-vm. -->
+<!-- Real output from tem-login01-el9 (2026-12-08), user and group names replaced. TODO(el9): the last line still points to the al9 guide — automation-9 tools/cluster.quota needs the el9 URL for tem-vm; update this example after that fix. -->
 
 ```bash
 $> cluster.quota
 
   ┌───────────────────────────────────┐
-  │ GSDC TEM 클러스터 — 스토리지 쿼터      │
+  │ GSDC TEM 클러스터 — 스토리지 쿼터 │
   └───────────────────────────────────┘
 
-  파일시스템 /tem   2.7P / 7.1P  ███████▍···········  39%
-  실행        <UserID> @ tem-login01-el9   2026-10-13 13:23
+  파일시스템 /tem   2.8P / 7.1P  ██████████▍···············  40%
+  실행        <UserID> @ tem-login01-el9   2026-12-08 12:29
 
   ┌───────────┐
-  │ 사용자 홈   │
+  │ 사용자 홈 │
   └───────────┘
 
-  경로                            PROJID      사용       한도 사용률                         파일 수
-  /tem/home/<UserID>                3050     20.0G   제한없음      - ···················     269,547 ← 내 홈
+  경로                                        PROJID      사용       한도 사용률                                파일 수
+  /tem/home/<UserID>                            3048     31.3G   제한없음      - ··························     269,958 ← 내 홈
+  … 63개 중 1개를 표시했습니다 (권한 없음 62개). 전부 보시려면 --all 을 붙여 주세요.
 
   ┌───────────────────┐
-  │ 연구그룹 스크래치     │
+  │ 연구그룹 스크래치 │
   └───────────────────┘
 
-  경로                            PROJID      사용       한도 사용률                         파일 수
-  /tem/scratch/<GroupDir>           2037    702.2G      80.0T   0.9% ▎··················     200,073
+  경로                                        PROJID      사용       한도 사용률                                파일 수
+  /tem/scratch/<GroupDir>                       2002     63.1T      80.0T  78.9% ████████████████████▋·····   1,992,355
+  … 29개 중 1개를 표시했습니다 (권한 없음 28개). 전부 보시려면 --all 을 붙여 주세요.
 
   ┌─────────────────┐
-  │ 사이트 아카이브     │
+  │ 사이트 아카이브 │
   └─────────────────┘
 
   표시할 항목이 없습니다 — 3개 중 접근 가능한 것이 없습니다.
@@ -76,8 +78,8 @@ cluster.quota --brief > /dev/null || echo "Quota exceeded - check before submitt
 ```bash
 # One line per directory (path, project ID, used, limit, use%, files)
 $> cluster.quota --brief
-/tem/home/<UserID>	3050	20.0G	제한없음	-	269,547
-/tem/scratch/<GroupDir>	2037	702.2G	80.0T	0.9%	200,073
+/tem/home/<UserID>	3048	31.3G	제한없음	-	269,958
+/tem/scratch/<GroupDir>	2002	63.1T	80.0T	78.9%	1,992,355
 
 # A single directory
 $> cluster.quota --path /tem/scratch/<GroupDir>
@@ -97,6 +99,7 @@ $> cluster.quota --json | python3 -c 'import json,sys; [print(e["path"], e["quot
 * **한도** : the **hard** limit. `제한없음` means no limit has been set
 * **사용률** : used ÷ hard limit, with a bar. Shown as `-` when there is no limit
 * **파일 수** : number of files (inodes) in use
+* **`… N개 중 1개를 표시했습니다 (권한 없음 …)`** : directories of other users or groups that you cannot read are counted but not listed. Add `--all` to list them with the reason
 
 !!! note "`제한없음` is normal for home directories"
     Home directories usually have no explicit quota, so `한도` shows `제한없음` and `사용률` shows `-`.
