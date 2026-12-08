@@ -10,7 +10,7 @@ In FileZilla's global settings (`Edit` -> `Settings`):
 
 Then, when setting up a new SFTP site (`File` -> `Site Manager` -> `New site`):
 
-* In the `General` tab, select SFTP as the protocol and enter __`tem-dm-al9.sdfarm.kr`__ as the data transfer server's host and port number. 
+* In the `General` tab, select SFTP as the protocol and enter __`tem-dm-el9.sdfarm.kr`__ as the data transfer server's host and port number. 
 * In the `General` tab, set Logon Type to `interactive`; this prompts you for your password and OTP.
 * In the `Transfer Settings` tab, check `Limit number of simultaneous connections` and leave the default value of 1.
 

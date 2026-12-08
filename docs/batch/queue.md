@@ -24,9 +24,11 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or
     **QueueName** : cpuQ
 
     **Assigned Computing Resources**
-    > * tem-cpu[00-11]-al9 : Intel® Xeon® CPU E5-2697v3@2.60GHz, 28 cores schedulable (`ncpus=`), up to 187GB memory per node (`mem=`)
-    
-    **Remarks** : Total 336 CPU Cores (12 nodes)
+    > * tem-cpu[01-12]-el9 : AMD x86_64 (virtual machine), 40 vCPUs per node
+
+    **Remarks** : 12 nodes
+
+    <!-- TODO(el9): confirm the queue name and fill in ncpus/mem per node from pbsnodes -av. -->
 
 ---
 
@@ -37,16 +39,23 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or
     **Category(shared or dedicated)** : Shared
 
     **QueueName** : gpuQ
-    
+
     **Assigned Computing Resources**
-    > * tem-gpu[01-02]-al9 : Intel® Xeon® Gold 6226R CPU@2.90GHz, 32 cores schedulable (`ncpus=`), up to 376GB memory per node (`mem=`), NVIDIA A100 40GB * 2EA
-    > * tem-gpu05-al9 : Intel® Xeon® Gold 6334 CPU@3.60GHz, 32 cores schedulable (`ncpus=`), up to 375GB memory per node (`mem=`), NVIDIA V100 32GB * 4EA
-    > * tem-gpu[06-08]-al9 : Intel® Xeon® CPU E5-2690v4@2.60GHz, 28 cores schedulable (`ncpus=`), up to 376GB memory per node (`mem=`), NVIDIA P100 16GB * 2EA
-    > * tem-gpu09-al9 : Intel® Xeon® Gold 6126 CPU, 28 cores schedulable (`ncpus=`), up to 250GB memory per node (`mem=`), NVIDIA P40 24GB * 2EA
-    > * tem-gpu10-al9 : Intel® Xeon® Gold 6150 CPU, 28 cores schedulable (`ncpus=`), up to 250GB memory per node (`mem=`), NVIDIA P40 24GB * 2EA
-    > * tem-gpu[11-12]-al9 : Intel® Xeon® Gold 6334 CPU@3.60GHz, 32 cores schedulable (`ncpus=`), up to 375GB memory per node (`mem=`), NVIDIA A100 80GB * 4EA
-    
-    
-    **Remarks** : Total 300 CPU cores, 26 NVIDIA GPUs (10 nodes). MIG is disabled on all A100 GPUs, so each physical card counts as one GPU (`ngpus=1`).
+    > * tem-gpu[01-04]-el9 : one NVIDIA RTX PRO 6000 Blackwell 96GB per node, MIG disabled — 1 GPU per node (`ngpus=1`, 96GB)
+    > * tem-gpu[05-12]-el9 : one NVIDIA RTX PRO 6000 Blackwell 96GB per node, MIG-partitioned into two `2g.48gb` instances — 2 GPUs per node (`ngpus=2`, 48GB each)
+
+    **Remarks** : 12 nodes, 12 physical GPUs — 20 schedulable GPUs (4 × 96GB + 16 × 48GB MIG instances)
+
+    <!-- TODO(el9): confirm the queue name and fill in ncpus/mem per node from pbsnodes -av. tem-gpu01–04 are on hold with MIG off (PLAN M5-14); update this when they are partitioned too. -->
 
 ---
+
+## **MIG (Multi-Instance GPU)**
+
+Most GPU nodes split their single physical card into two isolated **MIG instances** of 48GB each.
+PBS schedules each instance as one GPU, so `ngpus=1` on `tem-gpu[05-12]-el9` gives your job **one 48GB instance**, not the whole card.
+
+* Each instance has its own memory and compute slices; a job cannot see or use the other instance on the same card.
+* `nvidia-smi -L` inside a job lists the instance (`MIG 2g.48gb Device ...`) instead of a full GPU.
+* A single CUDA process can use only **one** MIG instance. Requesting `ngpus=2` on a MIG node gives the job both instances, but a program uses the second one only if it starts one process per GPU (e.g., RELION with MPI, CryoSPARC jobs with more than one GPU).
+* Full 96GB cards are currently only on `tem-gpu[01-04]-el9`. A job that needs more than 48GB of GPU memory on one GPU has to run there — request the node explicitly, e.g. `-l select=1:host=tem-gpu01-el9:ncpus=8:ngpus=1:mem=64GB`.

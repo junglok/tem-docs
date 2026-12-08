@@ -93,13 +93,13 @@ In the status `(S)` column, most jobs are either queued `(Q)` or running `(R)`. 
 they depend on another job finishing first.
 
 ```pre
-tem-ce-al9.sdfarm.kr:
+tem-ce01-el9.gsdc.internal:
                                                             Req'd  Req'd   Elap
 Job ID          Username Queue    Jobname    SessID NDS TSK Memory Time  S Time
 --------------- -------- -------- ---------- ------ --- --- ------ ----- - -----
-838.tem-ce-al9* USERID   cpuQ     cryosparc*  95965   1   1  8000m   --  R 00:01
-840.tem-ce-al9* USERID   gpuQ     cryosparc*  84478   1   6   16gb   --  R 00:00
-841.tem-ce-al9* USERID   gpuQ     cryosparc*  84594   1   6   16gb   --  R 00:00
+838.tem-ce01-el9* USERID   cpuQ     cryosparc*  95965   1   1  8000m   --  R 00:01
+840.tem-ce01-el9* USERID   gpuQ     cryosparc*  84478   1   6   16gb   --  R 00:00
+841.tem-ce01-el9* USERID   gpuQ     cryosparc*  84594   1   6   16gb   --  R 00:00
 ```
 
 Below are examples of `qstat` with other commonly used options and arguments.
@@ -170,16 +170,16 @@ $> qsub -I -q cpuQ -l select=1:ncpus=4:mem=32GB -l walltime=01:00:00
 The result of the above command is as follows:
 
 ```bash
-qsub: waiting for job 850.tem-ce-al9.sdfarm.kr to start
-qsub: job 850.tem-ce-al9.sdfarm.kr ready
+qsub: waiting for job 850.tem-ce01-el9.gsdc.internal to start
+qsub: job 850.tem-ce01-el9.gsdc.internal ready
 
-[USERID@tem-cpu00-al9 ~]$ Do something
+[USERID@tem-cpu01-el9 ~]$ Do something
 
 ...
 
-[USERID@tem-cpu00-al9 ~]$ exit
+[USERID@tem-cpu01-el9 ~]$ exit
 logout
-qsub: job 850.tem-ce-al9.sdfarm.kr completed
+qsub: job 850.tem-ce01-el9.gsdc.internal completed
 ```
 
 ## **Interactive jobs with GUI(X11)-based applications**
@@ -195,14 +195,14 @@ $> qsub -X -V -I -q cpuQ -l select=1:ncpus=1:mem=16GB -l walltime=01:00:00
 The result of the above command is as follows:
 
 ```bash
-qsub: waiting for job 900.tem-ce-al9.sdfarm.kr to start
-qsub: job 900.tem-ce-al9.sdfarm.kr ready
+qsub: waiting for job 900.tem-ce01-el9.gsdc.internal to start
+qsub: job 900.tem-ce01-el9.gsdc.internal ready
 
-[USERID@tem-cpu00-al9 ~]$ echo $DISPLAY
+[USERID@tem-cpu01-el9 ~]$ echo $DISPLAY
 localhost:50.0
 ...
-[USERID@tem-cpu00-al9 ~]$ xclock
-[USERID@tem-cpu00-al9 ~]$ exit
+[USERID@tem-cpu01-el9 ~]$ xclock
+[USERID@tem-cpu01-el9 ~]$ exit
 logout
-qsub: job 900.tem-ce-al9.sdfarm.kr completed
+qsub: job 900.tem-ce01-el9.gsdc.internal completed
 ```

@@ -1,5 +1,10 @@
 # **Globus Connect Personal – Installation & Data Transfer Guide**
 
+!!! info "Globus on the el9 cluster"
+    A Globus endpoint on the el9 data transfer node (`tem-dm-el9`) is in preparation.
+    Until it is ready, use the existing **`TEM_Collection@KISTI-GSDC`** described below: it writes to the same `/tem` storage
+    (`/tem/home`, `/tem/scratch`, `/tem/archive`) that the el9 cluster uses, so the transferred data is immediately visible on el9.
+
 Globus Connect Personal (GCP) turns your own workstation or desktop (Windows, macOS, or Linux) into a Globus collection, so you can move data to and from institutional storage (e.g., KISTI GSDC) using the Globus Web App.
 
 This guide shows how to:

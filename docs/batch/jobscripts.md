@@ -5,6 +5,8 @@ Job scripts are *usually* written in `bash`, mimicking commands a user would run
 specific resources allocated by the scheduler when available. Scripts can also be written in other languages, commonly *Python*.
 
 ## **Basics of a Job Script**
+
+<!-- TODO(el9): confirm /tem/el9/samples/hello_c.c exists on tem-vm (the MPI example compiles it). -->
 Sample basic PBS scripts are shown below:
 
 !!! example "PBS Job Scripts"
@@ -27,7 +29,7 @@ Sample basic PBS scripts are shown below:
         module list
 
         ### Compile and Run MPI Program
-        mpicc -o hello_c /tem/al9/samples/hello_c.c -fopenmp
+        mpicc -o hello_c /tem/el9/samples/hello_c.c -fopenmp
         mpirun --mca btl tcp,self --mca btl_tcp_port_min_v4 32768 --mca btl_tcp_port_range_v4 32768 -n 32 --machinefile $PBS_NODEFILE ./hello_c
         ```
 
@@ -199,9 +201,9 @@ Some of the more useful ones:
 
 |  <div style="width:110px">Variable</div> | Value |
 |---------------|-------|
-| `PBS_JOBID`     | The PBS Job ID for this job.<br>Example: `1473351.tem-ce-al9` |
+| `PBS_JOBID`     | The PBS Job ID for this job.<br>Example: `1473351.tem-ce01-el9` |
 | `PBS_JOBNAME`   | The name of this job. Matches the `-N` specified.<br>Example: `hello_pbs` |
 | `PBS_O_WORKDIR` | The working directory from where the job was submitted. |
 | `PBS_SELECT`    | The resource specification `-l select=` line for this job.<br>This can be useful for setting runtime-specific configuration options that might depend on resource selection.<br>(e.g. processor layout, CPU binding, etc...)<br>Example: `2:ncpus=4:mpiprocs=2:ompthreads=2:mem=200GB:ngpus=1`  |
-| `PBS_NODEFILE`  | A file whose contents lists the nodes assigned to this job.<br> Typically listed as one node name per line, for each MPI rank in the job.<br>Each node will be listed for as many times as it has MPI ranks. <br>Example: `/var/spool/pbs/aux/1473351.tem-ce-al9` |
+| `PBS_NODEFILE`  | A file whose contents lists the nodes assigned to this job.<br> Typically listed as one node name per line, for each MPI rank in the job.<br>Each node will be listed for as many times as it has MPI ranks. <br>Example: `/var/spool/pbs/aux/1473351.tem-ce01-el9` |
 <!-- | `PBS_QUEUE`     | The name of the PBS execution queue.<br>In general this will be an *execution* queue, and different than the *routing* queue specified by `-q` in the job script.<br>Example: `cpu` | -->

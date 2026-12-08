@@ -3,7 +3,7 @@
 ## Operating System (OS)
 
 * Name : AlmaLinux
-* Version : 9.4
+* Version : 9.8
 * Description : Open-source, community-driven Linux operating system
 * URL : [https://almalinux.org](https://almalinux.org)
 
@@ -23,25 +23,21 @@
 
 ### Intel
 * Name : Intel Compiler Collection (OneAPI)
-* Version : 2024.0
-* Description : Compiler collection for generating Intel CPU optimized executable
+* Version : 2026.2
+* Description : Compiler collection for generating optimized executables. The el9 nodes have AMD CPUs, so Intel-compiled programs on this cluster are built for the AVX2 instruction set (`-march=core-avx2`) rather than Intel-only targets.
 * URL : [https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html)
 
+<!-- TODO(el9): list the real intel/* modules of oneAPI 2026.2.0 (module avail intel). -->
 ???+ note "ModulePaths for Intel Compiler"
 
     ```bash
-    intel/dal/2024.0.0              intel/ifort32/2024.0.2          intel/mkl/2024.0
-    intel/advisor/2024.0            intel/debugger/2024.0.0         intel/inspector/2024.0              intel/mkl32/2024.0
-    intel/ccl/2021.11.2             intel/dev-utilities/2024.0.0    intel/intel_ipp_ia32/2021.10        intel/mpi/2021.11
-    intel/compiler-rt/2024.0.2      intel/dnnl/3.3.0                intel/intel_ipp_intel64/2021.10     intel/oclfpga/2024.0.0
-    intel/compiler-rt32/2024.0.2    intel/dpct/2024.0.0             intel/intel_ippcp_ia32/2021.9       intel/tbb/2021.11
-    intel/compiler/2024.0.2         intel/dpl/2022.3                intel/intel_ippcp_intel64/2021.9    intel/tbb32/2021.11
-    intel/compiler32/2024.0.2       intel/ifort/2024.0.2            intel/itac/2022.0                   intel/vtune/2024.0
+    intel/compiler/2026.2.0
+    ...
     ```
 
 ## Environment Modules
 * Name : LMOD
-* Version : 8.7.53
+* Version : 9.4.5
 * Description : A Lua-based module system that handles the MODULEPATH hierarchy problem. Environment Modules let users dynamically change their environment through modulefiles.
 * URL : [https://lmod.readthedocs.io/en/latest](https://lmod.readthedocs.io/en/latest)
 
@@ -57,34 +53,35 @@
 * Description : An open source Message Passing Interface implementation that is developed and maintained by a consortium of academic, research, and industry partners.
 * URL : [https://www.open-mpi.org](https://www.open-mpi.org)
 
+<!-- TODO(el9): confirm the Intel OpenMPI module name (oneAPI 2026.2.0). -->
 ???+ note "ModulePaths for MPI"
 
     ```bash
     openmpi/5.0.3/gcc-11.5.0
-    openmpi/5.0.3/intel-compiler-2024.0.2
+    openmpi/5.0.3/intel-compiler-<version>
     ```
 
 ## Virtual Environments
 * Name : Miniconda
-* Version : py312_25.1.1-2
+* Version : py312_26.9.4-0
 * Description : A distribution of Python and R with a collection of tools for data science and machine learning, used to develop and manage data science and AI projects.
 * URL : [https://anaconda.com](https://anaconda.com)
 
 ???+ note "ModulePaths for Miniconda"
 
     ```bash
-    miniconda3/py312_25.1.1-2
+    miniconda3/py312_26.9.4-0
     ```
 
 ## NVIDIA Software Development Kit (SDK)
 * Name : CUDA
-* Version : 11.8 or above
+* Version : 12.8, 13.5
 * Description : A parallel computing platform and programming model created by NVIDIA
 * URL : [https://developer.nvidia.com/cuda-toolkit](https://developer.nvidia.com/cuda-toolkit)
 
 ???+ note "ModulePaths for CUDA"
 
     ```bash
-    cuda/11.8
-    cuda/12.6
+    cuda/12.8
+    cuda/13.5
     ```

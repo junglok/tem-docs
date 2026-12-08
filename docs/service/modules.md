@@ -1,5 +1,7 @@
 # Environment Modules
 
+<!-- TODO(el9): every "Example" output on this page still lists the al9 module names (versions, cuda-11.8/12.6, intel-compiler-2024.0.2). Replace them with real `module` output from tem-login01-el9. -->
+
 ## Overview
 
 Environment Modules (Lmod) is a tool that helps users manage their Unix or Linux shell environment by dynamically adding or removing groups of related environment-variable settings.
@@ -41,7 +43,7 @@ This includes easily adding or removing directories from the PATH environment va
 
     ```bash
     $> module avail
-    --------------------------- /tem/al9/system/lmod/8.7.53/modulefiles/applications ----------------------------
+    --------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/applications ----------------------------
     apps/aretomo/1.3.4/gpu/cuda-11.8                       apps/pyem/0.65
     apps/aretomo2/1.1.2/gpu/cuda-11.8                      apps/relion/4.0.1/cpu/gcc-11.5.0
     apps/aretomo2/1.1.2/gpu/cuda-12.6               (D)    apps/relion/4.0.1/cpu/intel-compiler-2024.0.2 (D)
@@ -62,16 +64,16 @@ This includes easily adding or removing directories from the PATH environment va
     apps/motioncor3/1.1.1/gpu/cuda-11.8                    apps/unblur/1.0.2
     apps/motioncor3/1.1.1/gpu/cuda-12.6             (D)
 
-    ------------------------------ /tem/al9/system/lmod/8.7.53/modulefiles/virtual ------------------------------
+    ------------------------------ /tem/el9/system/lmod/9.4.5/modulefiles/virtual ------------------------------
     miniconda3/py312_25.1.1-2
 
-    --------------------------- /tem/al9/system/lmod/8.7.53/modulefiles/acceleration ----------------------------
+    --------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/acceleration ----------------------------
     cuda/11.8    cuda/12.6 (D)
 
-    -------------------------------- /tem/al9/system/lmod/8.7.53/modulefiles/mpi --------------------------------
+    -------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/mpi --------------------------------
     openmpi/5.0.3/gcc-11.5.0    openmpi/5.0.3/intel-compiler-2024.0.2 (D)
 
-    ----------------------------- /tem/al9/system/lmod/8.7.53/modulefiles/compiler ------------------------------
+    ----------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/compiler ------------------------------
     gcc/11.5.0                      intel/dnnl/3.3.0                    intel/itac/2022.0
     intel/advisor/2024.0            intel/dpct/2024.0.0                 intel/mkl/2024.0
     intel/ccl/2021.11.2             intel/dpl/2022.3                    intel/mkl32/2024.0
@@ -107,7 +109,7 @@ This includes easily adding or removing directories from the PATH environment va
 
     ```bash
     $> module overview
-    ------------ /tem/al9/system/lmod/8.7.53/modulefiles/applications -------------
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/applications -------------
     apps/aretomo/1.3.4/gpu    (1)   apps/motioncor3/1.1.1/gpu      (2)
     apps/aretomo2/1.1.2/gpu   (2)   apps/pyem                      (1)
     apps/aretomo3/2.0.3/gpu   (2)   apps/relion/4.0.1/cpu          (2)
@@ -122,16 +124,16 @@ This includes easily adding or removing directories from the PATH environment va
     apps/isonet/0.3/gpu       (1)   apps/unblur                    (1)
     apps/motioncor2/1.6.4/gpu (1)
 
-    --------------- /tem/al9/system/lmod/8.7.53/modulefiles/virtual ---------------
+    --------------- /tem/el9/system/lmod/9.4.5/modulefiles/virtual ---------------
     miniconda3 (1)
 
-    ------------ /tem/al9/system/lmod/8.7.53/modulefiles/acceleration -------------
+    ------------ /tem/el9/system/lmod/9.4.5/modulefiles/acceleration -------------
     cuda (2)
 
-    ----------------- /tem/al9/system/lmod/8.7.53/modulefiles/mpi -----------------
+    ----------------- /tem/el9/system/lmod/9.4.5/modulefiles/mpi -----------------
     openmpi/5.0.3 (2)
 
-    -------------- /tem/al9/system/lmod/8.7.53/modulefiles/compiler ---------------
+    -------------- /tem/el9/system/lmod/9.4.5/modulefiles/compiler ---------------
     gcc                 (1)   intel/dnnl                (1)   intel/itac    (1)
     intel/advisor       (1)   intel/dpct                (1)   intel/mkl     (1)
     intel/ccl           (1)   intel/dpl                 (1)   intel/mkl32   (1)
@@ -218,7 +220,7 @@ There are several ways to use the show sub-command to view a modulefile's conten
     ```bash
     $> module show apps/relion/5.0.0/gpu/cuda-12.6
     ------------------------------------------------------------------------------
-    /tem/al9/system/lmod/8.7.53/modulefiles/applications/apps/relion/5.0.0/gpu/cuda-12.6.lua:
+    /tem/el9/system/lmod/9.4.5/modulefiles/applications/apps/relion/5.0.0/gpu/cuda-12.6.lua:
     ------------------------------------------------------------------------------
     help([[
     Relion version 5.0.0 built on top of GPU build tools:
@@ -239,8 +241,8 @@ There are several ways to use the show sub-command to view a modulefile's conten
     depends_on("gcc/11.5.0")
     depends_on("cuda/12.6")
     depends_on("openmpi/5.0.3/gcc-11.5.0")
-    prepend_path("PATH","/tem/al9/applications/relion-5.0.0-gpu-cuda-12.6/bin")
-    prepend_path("LD_LIBRARY_PATH","/tem/al9/applications/relion-5.0.0-gpu-cuda-12.6/lib")
+    prepend_path("PATH","/tem/el9/applications/relion-5.0.0-gpu-cuda-12.6/bin")
+    prepend_path("LD_LIBRARY_PATH","/tem/el9/applications/relion-5.0.0-gpu-cuda-12.6/lib")
     setenv("LANG","en_US.UTF-8")
     setenv("TORCH_HOME","~/.cache/torch")
     setenv("RELION_QUEUE_USE","yes")

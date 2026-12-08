@@ -1,5 +1,7 @@
 # Relion
 
+<!-- TODO(el9): module names below are from al9 (RELION 5.0.0, cuda-11.8/12.6, intel-compiler-2024.0.2). tem-vm has RELION 5.0.1 and 4.0.1 in GNU, INTEL and GPU (CUDA 12.8, 13.5) variants — replace with real `module avail apps/relion` output. -->
+
 RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stand-alone program that uses an empirical Bayesian approach to refine 3D reconstructions or 2D class averages in electron cryo-microscopy (cryo-EM).
 
 ## Executing relion
@@ -57,7 +59,7 @@ RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stan
 
     ``` bash
     $> which relion
-    /tem/al9/applications/relion-4.0.1-gpu-cuda-12.6/bin/relion
+    /tem/el9/applications/relion-4.0.1-gpu-cuda-12.6/bin/relion
     ```
 
 4. Run relion (assuming X11 forwarding is enabled)
@@ -73,10 +75,12 @@ RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stan
 
 All Relion job templates (also known as standard submission scripts) for PBSPro are located in the following directory: 
 
-**/tem/al9/templates/relion**
+**/tem/el9/templates/relion**
+
+<!-- TODO(el9): /tem/el9/templates/relion is not deployed by automation-9 — create it (RELION 5.0.1 / 4.0.1, CUDA 12.8 / 13.5) or drop this section. -->
 
 ``` bash
-$> cd /tem/al9/templates/relion
+$> cd /tem/el9/templates/relion
 $> tree .
 .
 ├── relion-4.0.1-cpu.bash
@@ -96,7 +100,7 @@ Each string is replaced with values provided by the user (or set automatically b
 
 
 ``` bash
-$> cat /tem/al9/templates/relion/relion-4.0.1-gpu-cuda12.bash
+$> cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda12.bash
 #!/bin/bash
 
 ### Inherit all current environment variables

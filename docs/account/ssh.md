@@ -8,25 +8,33 @@
 
 On Linux/Mac, use the built-in `ssh` command to connect to GSDC TEM login servers.
 
-=== "tem-ui-al9.sdfarm.kr"
+=== "tem-login01-el9.sdfarm.kr"
     ``` yaml linenums="1"
-    $> ssh -Y -o Port=<port> <userID>@tem-ui-al9.sdfarm.kr
+    $> ssh -Y -o Port=<port> <userID>@tem-login01-el9.sdfarm.kr
     First Factor:
     Second Factor:
     ```
 
-=== "tem-cs-al9.sdfarm.kr"
+=== "tem-login02-el9.sdfarm.kr"
     ``` yaml linenums="1"
-    $> ssh -Y -o Port=<port> <userID>@tem-cs-al9.sdfarm.kr
+    $> ssh -Y -o Port=<port> <userID>@tem-login02-el9.sdfarm.kr
     First Factor:
     Second Factor:
     ```
 
 !!! note
 
-    * line 1: `-Y (-X)` enables trusted (or untrusted) X11 forwarding. `port` is the port number your administrator gave you.
+    * line 1: `-Y (-X)` enables trusted (or untrusted) X11 forwarding. `port` is the SSH port number given in your account approval notice (it is not the default port 22).
     * line 2: `First Factor` is the password you set on the portal.
     * line 3: `Second Factor` is the six-digit OTP code from the authenticator app you registered on the portal.
+
+!!! info "A tmux session opens automatically"
+
+    On the login and data transfer nodes, every interactive SSH login starts inside a new **tmux** session, and the session locks itself after 30 minutes without input. See [Utilities — TMUX](../service/util.md#tmux) for how to unlock it, reattach to it, or turn the automatic start off.
+
+!!! warning "Repeated login failures lock your access"
+
+    Five failed login attempts (password or OTP) within 15 minutes lock your account on that node for 10 minutes. Repeated failures from the same network address within an hour also block that address until an administrator releases it. See [FAQs — Releasing the account lock](../faqs/faq.md#releasing-the-account-lock).
 
 ## Windows Users
 
@@ -39,7 +47,7 @@ On Linux/Mac, use the built-in `ssh` command to connect to GSDC TEM login server
 
 ![mobaxterm-1](../images/mobaxterm-1.jpg)
 
-* Enter __`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__ as the `Remote host`.
+* Enter __`tem-login01-el9.sdfarm.kr`__ or __`tem-login02-el9.sdfarm.kr`__ as the `Remote host`.
 * Check `Specify username`, then enter your account and the designated `Port` number.
 * In the `Advanced SSH settings` tab, check `X11-Forwarding` and `Compression`, and set `Remote environment` to interactive shell.
 * Click OK and proceed with login (authentication using the first and second factors).
@@ -54,7 +62,7 @@ On Linux/Mac, use the built-in `ssh` command to connect to GSDC TEM login server
     To use X11 forwarding (controlling an X11 GUI application running server-side, over the SSH channel), Putty requires a third-party X Window manager (e.g., Xming, Xmanager) pre-installed on the client workstation.
 
 * After launching Putty, in the `Putty Configuration` dialog, click `Session`.
-* In the right panel, enter __`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__ as the `Host Name`.
+* In the right panel, enter __`tem-login01-el9.sdfarm.kr`__ or __`tem-login02-el9.sdfarm.kr`__ as the `Host Name`.
 * Also enter the designated `Port` number.
 * Go to `Connection`->`SSH`->`Auth`->`X11` and check `Enable X11 forwarding`.
 * Go back to `Session`, optionally save the profile under a session name, and click `Open` to connect to the login servers.

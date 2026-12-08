@@ -5,16 +5,20 @@
 The system-wide Conda installation is located at:
 
 ```
-/tem/al9/system/miniconda3-py312_25.1.1-2
+/tem/el9/system/miniconda3-py312_26.9.4-0
 ```
 
 The default `envs` directory is **read-only** and managed by the system administrator:
 
 ```
-/tem/al9/system/miniconda3-py312_25.1.1-2/envs
+/tem/el9/system/miniconda3-py312_26.9.4-0/envs
 ```
 
 To create and manage your own Conda environments, add a writable `envs` directory under your group's scratch space. This guide explains how to configure it.
+
+!!! note "Default channel is conda-forge"
+    On the el9 cluster the system Conda installation uses **`conda-forge`** as its default channel (instead of Anaconda's `defaults`).
+    `conda install <package>` and `conda create` look up packages there unless you add `-c <channel>`.
 
 ---
 
@@ -22,8 +26,8 @@ To create and manage your own Conda environments, add a writable `envs` director
 
 | Path | Description |
 |------|-------------|
-| `/tem/al9/system/miniconda3-py312_25.1.1-2` | System Conda installation (read-only) |
-| `/tem/al9/system/miniconda3-py312_25.1.1-2/envs` | System default envs directory (read-only) |
+| `/tem/el9/system/miniconda3-py312_26.9.4-0` | System Conda installation (read-only) |
+| `/tem/el9/system/miniconda3-py312_26.9.4-0/envs` | System default envs directory (read-only) |
 | `/tem/home/<UserID>` | Your home directory |
 | `/tem/scratch/<GroupDir>` | Your group's scratch directory |
 | `/tem/scratch/<GroupDir>/envs` | **Recommended location for your group's environments** |
@@ -34,17 +38,19 @@ To create and manage your own Conda environments, add a writable `envs` director
 
 ## Step 1: Load the Conda Module
 
+<!-- TODO(el9): confirm the `conda --version` output below on tem-vm. -->
+
 Before using Conda, load its module:
 
 ```bash
-module load miniconda3/py312_25.1.1-2
+module load miniconda3/py312_26.9.4-0
 ```
 
 Verify that Conda is available:
 
 ```bash
 conda --version
-# conda 25.1.1
+# conda 26.9.4
 ```
 
 ---
@@ -80,7 +86,7 @@ Expected output:
 ```
 envs_dirs:
   - /tem/scratch/<GroupDir>/envs
-  - /tem/al9/system/miniconda3-py312_25.1.1-2/envs
+  - /tem/el9/system/miniconda3-py312_26.9.4-0/envs
 ```
 
 > The newly added path is prepended to the list, so Conda searches it **first** when looking up environments.
@@ -160,7 +166,7 @@ Example output:
 ```
 # conda environments:
 #
-base                  /tem/al9/system/miniconda3-py312_25.1.1-2
+base                  /tem/el9/system/miniconda3-py312_26.9.4-0
 <env-name>         *  /tem/scratch/<GroupDir>/envs/<env-name>
 ```
 
@@ -178,7 +184,7 @@ conda config --remove envs_dirs /tem/scratch/<GroupDir>/envs
 
 ## Notes and Best Practices
 
-- **Load the module first.** Always run `module load miniconda3/py312_25.1.1-2` before using Conda in a new shell session. Consider adding it to your `~/.bashrc` or job script.
+- **Load the module first.** Always run `module load miniconda3/py312_26.9.4-0` before using Conda in a new shell session. Consider adding it to your `~/.bashrc` or job script.
 - **The `conda config` change persists.** It's saved to `~/.condarc` in your home directory and applies automatically to all future sessions.
 - **Don't install packages into the base environment.** It's system-managed and read-only. Always create and activate a dedicated environment instead.
 - **Watch your disk quota.** Conda environments can grow large. Monitor your group's scratch usage periodically:

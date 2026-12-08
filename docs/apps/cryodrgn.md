@@ -11,10 +11,10 @@ CryoDRGN is installed in a Conda virtual environment on the system. Before runni
 
 ```bash
 # Load the Conda module
-module load miniconda3/py312_25.1.1-2
+module load miniconda3/py312_26.9.4-0
 
 # Load and activate the cryoDRGN virtual environment (Update the name to match the actual installed environment on the cluster)
-module load apps/cryodrgn/4.3.0/gpu/cuda-12.x
+module load apps/cryodrgn/4.3.1/gpu/cuda-13.x
 ```
 
 ---
@@ -51,8 +51,8 @@ Create the script inside your `my_cryodrgn_project/` directory. The `$PBS_O_WORK
 cd $PBS_O_WORKDIR
 
 # Load module and activate environment
-module load miniconda3/py312_25.1.1-2
-module load apps/cryodrgn/4.3.0/gpu/cuda-12.x
+module load miniconda3/py312_26.9.4-0
+module load apps/cryodrgn/4.3.1/gpu/cuda-13.x
 
 # Run training (Read from the inputs/ folder and direct output to the outputs/ folder)
 cryodrgn train_vae inputs/particles.mrcs \

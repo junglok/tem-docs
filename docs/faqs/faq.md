@@ -31,14 +31,10 @@
 
 #### **Releasing terminal's screen lock?**
 
-??? note "(LOCK+OTP) How to release terminal's screen lock"
+??? note "(LOCK) How to release the tmux session lock"
 
-    When the screen lock is activated while using OTP, it prompts for a password with a message like :
-
-    ```bash
-    Screen used by [UserName] <[UserID]> on [LoginServerName].
-    Password:
-    ```
+    On the login and data transfer nodes your SSH session runs inside tmux, which locks the session after 30 minutes without input
+    (or immediately with `Ctrl-b` then `X`). A locked session shows a prompt like:
 
     ```bash
     This tty (pts/1) is not a virtual console.
@@ -47,7 +43,10 @@
     Password: 
     ```
 
-    What password should you use to unlock it? Enter both the `First Factor` (your regular password) and the `Second Factor` (the 6-digit OTP code from your OTP token), one after the other. Combining these two factors unlocks the screen so you can continue your session.
+    Type your login password to unlock it. The programs in the session keep running while it is locked.
+    See [Utilities — TMUX](../service/util.md#session-lock) for details.
+
+    <!-- TODO(el9): confirm whether OTP accounts must also enter the OTP code here (automation-9 PLAN M5-11). -->
 
 #### **Changing password after the password expiration (or reset)**
 
@@ -88,10 +87,15 @@
 
 ??? note "(LOCK) How to release the GSDC account lock?"
 
-    Entering the wrong password (including OTP) more than 5 times when logging in with a GSDC UserID may lock the account. 
-    While locked, access to the server is restricted for a period of time. 
-    
-    To unlock the account, submit a technical support ticket on the GSDC DigitalHub Portal.
+    Two separate protections apply on the login and data transfer nodes:
+
+    * **Account lock** : five failed login attempts (password or OTP) within 15 minutes lock your account on that node.
+      The lock is released automatically after **10 minutes** — wait, then log in again with the correct password and a fresh OTP code.
+    * **Address block** : repeated failed logins from the same network address within an hour block that address.
+      A blocked address stays blocked until an administrator releases it; the connection is refused or times out before any password prompt appears.
+
+    If you still cannot log in after 10 minutes, or the connection is refused before the password prompt, submit a technical support ticket on the GSDC DigitalHub Portal.
+    Include your UserID, the login node you tried, and your public IP address.
     
     __[GSDC DigitalHub Portal](https://portal.gsdc.kr)__ : __Technical Support__ -> __Contact Support__
 
@@ -168,37 +172,27 @@
     We recommend requesting the memory your job actually uses **plus a margin of about 10–20%**. Requesting far more than needed makes other users' jobs wait longer.
 
     !!! tip "If even a very large request fails"
-        A single compute node can provide only a limited amount of memory (at most about 370 GB on GPU nodes). If your job still fails near that limit, raising the request further will not help. Reduce the job's memory footprint instead, for example by downsampling (Fourier cropping) particle images or splitting the dataset into smaller jobs.
+        A single compute node can provide only a limited amount of memory (see [Batch Queues](../batch/queue.md) for each node's limit). If your job still fails near that limit, raising the request further will not help. Reduce the job's memory footprint instead, for example by downsampling (Fourier cropping) particle images or splitting the dataset into smaller jobs.
 
     The memory a job needs depends on your data and settings, so the operations team cannot set it for you. If you are unsure, contact the administrator with the job ID.
 
 ## **CryoSPARC**
 
-#### **Changing CryoSPARC's master host name?**
+#### **Moving a CryoSPARC instance from the al9 cluster to the new el9 cluster?**
 
-??? note "How to change CryoSPARC's master host name?"
+??? note "How to move a CryoSPARC instance from the al9 login servers to the new el9 login servers?"
 
-    CryoSPARC master daemons ran on ScientificLinux 7.x (SL7)-based login servers (__`tem-ui-el7.sdfarm.kr`__ and __`tem-cs-el7.sdfarm.kr`__) via the `cryosparcm start` command, under each research group's representative account. 
-    
-    During the OS upgrade to AlmaLinux 9.x, these login servers' hostnames changed. 
-    So {==CryoSPARC's master configuration must be updated to run correctly on the new login servers
-    (__`tem-ui-al9.gsdc.internal`__ and __`tem-cs-al9.gsdc.internal`__)==}. 
-    
-    Follow the step-by-step guide below to run CryoSPARC on the new login servers.
+    <!-- TODO(el9): confirm the migration policy with the operations team before publishing — who runs it (admin automation `cryosparc_master_hostname.yml` or the group), whether the instance must first be upgraded to the el9 target version (5.0.7), and whether the worker needs reinstalling for the Blackwell GPUs. The steps below are a draft. -->
 
-    === "Old SL7-based login servers (config.sh)"
-        ``` yaml
-        ...
-        export CRYOSPARC_MASTER_HOSTNAME="tem-ui-el7.sdfarm.kr"
-        ...
-        ```
-        or
-        ``` yaml
-        ...
-        export CRYOSPARC_MASTER_HOSTNAME="tem-cs-el7.sdfarm.kr"
-        ...
-        ```
-    === "New AL9-based login servers (config.sh)"
+    CryoSPARC instances live in your group's scratch directory (`/tem/scratch/<GroupDir>/.cryosparc`), which both clusters share.
+    The master daemons, however, run on one login node, and the jobs go to that cluster's batch system.
+    To use the new cluster, the instance's **master host name** must point to a new login server.
+
+    !!! danger "Never run the same instance on both clusters"
+        An instance has one database. Starting it on an el9 login server while it is still running on an al9 login server
+        can corrupt the database. Always stop it on the old server first.
+
+    === "Old al9 login servers (config.sh)"
         ``` yaml
         ...
         export CRYOSPARC_MASTER_HOSTNAME="tem-ui-al9.gsdc.internal"
@@ -210,158 +204,37 @@
         export CRYOSPARC_MASTER_HOSTNAME="tem-cs-al9.gsdc.internal"
         ...
         ```
-
-    1. Log in to the old cryosparc server (__`tem-ui-el7`__ or __`tem-cs-el7`__) where your cryosparc master daemons ran, using the group's representative account, and stop all the cryosparc daemons.
-        If your cryosparc daemons are already terminated on the old login server, skip this step.
-        ```bash
-        $> cryosparcm stop 
-        $> ps aux | grep <AccountName> | grep cryosparc
-        $> ps aux | grep <AccountName> | grep -E "cryosparc|node" | awk '{print $2}' | xargs -I{} kill -9 {}
-        ```
-    2. Log in to the new cryosparc server (__`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__) using the same account, where your cryosparc master will run. Locate `/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master`, edit the `config.sh` file, and save it (see the code block above). 
-    3. Start cryosparc.
-        ```bash
-        $> cat /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/config.sh
-        $> cryosparcm start
-        ```
-
-
-#### **Migrating CryoSPARC's `TEM-FARM` lane from old SL7 to new AL9-based cluster?**
-
-??? note "How to migrate CryoSPARC's `TEM-FARM` lane from old SL7 to new AL9-based cluster?"
-
-    `TEM-FARM` lane information (stored in the Cryosparc database) needs updating, mainly due to differences between the Torque and PBSPro batch systems. Lane information is controlled by two files (__`cluster_info.json`__ and __`cluster_script.sh`__).
-    
-    The file to update is located at: `/tem/scratch/<GroupDir>/.croysparc/cluster_script.sh`
-
-
-    1. As a prerequisite, stop all cryosparc daemons on the old SL7-based login servers and change your cryosparc master hostname to a new AL9-based login server (__`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__). 
-
-    2. Start CryoSPARC (`cryosparcm start`) on one of the new login servers (__`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__).
-
-    3. Locate the `/tem/scratch/<GroupDir>/.cryosparc` directory. You'll find the original `cluster_info.json` and `cluster_script.sh`.
-
-    4. Replace the original `cluster_script.sh` file with the new one (__`/tem/al9/cluster_script.sh`__).
-        ``` bash
-        $> cd /tem/scratch/<GroupDir>/.cryosparc
-        $> cp -i /tem/al9/cluster_script.sh .
-        cp: overwrite './cluster_script.sh'? y
-
-        $> cat cluster_script.sh
-        $> cryosparcm cluster connect
+    === "New el9 login servers (config.sh)"
+        ``` yaml
         ...
-        Successfully added cluster lane TEM-FARM
+        export CRYOSPARC_MASTER_HOSTNAME="tem-login01-el9.gsdc.internal"
+        ...
+        ```
+        or
+        ``` yaml
+        ...
+        export CRYOSPARC_MASTER_HOSTNAME="tem-login02-el9.gsdc.internal"
+        ...
         ```
 
-    The `cryosparcm cluster connect` command reads `cluster_info.json` and `cluster_script.sh` from the current directory and updates the lane configuration.
-
-    === "SL7 : cluster_script.sh"
+    1. Log in to the old login server (__`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__) where your cryosparc master runs, using the group's representative account, and stop the daemons.
+        Make sure no cryosparc process of that account is left.
         ```bash
-        #!/usr/bin/env bash
-        #### cryoSPARC cluster submission script template for PBS
-        ## Available variables:
-        ## {{ run_cmd }}            - the complete command string to run the job
-        ## {{ num_cpu }}            - the number of CPUs needed
-        ## {{ num_gpu }}            - the number of GPUs needed.
-        ##                            Note: the code will use this many GPUs starting from dev id 0
-        ##                                  the cluster scheduler or this script have the responsibility
-        ##                                  of setting CUDA_VISIBLE_DEVICES so that the job code ends up
-        ##                                  using the correct cluster-allocated GPUs.
-        ## {{ ram_gb }}             - the amount of RAM needed in GB
-        ## {{ job_dir_abs }}        - absolute path to the job directory
-        ## {{ project_dir_abs }}    - absolute path to the project dir
-        ## {{ job_log_path_abs }}   - absolute path to the log file for the job
-        ## {{ worker_bin_path }}    - absolute path to the cryosparc worker command
-        ## {{ run_args }}           - arguments to be passed to cryosparcw run
-        ## {{ project_uid }}        - uid of the project
-        ## {{ job_uid }}            - uid of the job
-        ## {{ job_creator }}        - name of the user that created the job (may contain spaces)
-        ## {{ cryosparc_username }} - cryosparc username of the user that created the job (usually an email)
-        
-        #PBS -N cryosparc_{{ project_uid }}_{{ job_uid }}
-        {%- if num_gpu == 0 %}
-        #PBS -l nodes=1:ppn={{ num_cpu }}:cpuQ
-        #PBS -q cpuQ
-        {%- else %}
-        #PBS -l nodes=1:ppn={{ num_cpu }}:gpus={{ num_gpu }}:gpuQ
-        #PBS -q gpuQ
-        {%- endif %}
-        #PBS -o {{ job_dir_abs }}
-        #PBS -e {{ job_dir_abs }}
-
-        ################################
-        ## Print Environment Variables #
-        ################################
-        echo ------------------------------------------------------
-        echo -n 'Job is running on node '; cat $PBS_NODEFILE
-        echo ------------------------------------------------------
-        echo PBS: qsub is running on $PBS_O_HOST
-        echo PBS: originating queue is $PBS_O_QUEUE
-        echo PBS: executing queue is $PBS_QUEUE
-        echo PBS: working directory is $PBS_O_WORKDIR
-        echo PBS: execution mode is $PBS_ENVIRONMENT
-        echo PBS: job identifier is $PBS_JOBID
-        echo PBS: job name is $PBS_JOBNAME
-        echo PBS: node file is $PBS_NODEFILE
-        echo PBS: current home directory is $PBS_O_HOME
-        echo PBS: PATH = $PBS_O_PATH
-        echo PBS: PBS_GPUFILE=$PBS_GPUFILE
-        echo PBS: CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES
-        echo ------------------------------------------------------
-
-        {{ run_cmd }}
+        $> cryosparcm stop
+        $> pgrep -u $USER -af cryosparc
         ```
-    === "AL9 : cluster_script.sh"
+    2. Log in to the new login server (__`tem-login01-el9.sdfarm.kr`__ or __`tem-login02-el9.sdfarm.kr`__) using the same account. Edit `/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/config.sh` and set `CRYOSPARC_MASTER_HOSTNAME` to that server's name (see the code block above).
+    3. Start cryosparc and check its status.
         ```bash
-        #!/usr/bin/env bash
-        #### cryoSPARC cluster submission script template for PBS
-        ## Available variables:
-        ## {{ run_cmd }}            - the complete command string to run the job
-        ## {{ num_cpu }}            - the number of CPUs needed
-        ## {{ num_gpu }}            - the number of GPUs needed.
-        ##                            Note: the code will use this many GPUs starting from dev id 0
-        ##                                  the cluster scheduler or this script have the responsibility
-        ##                                  of setting CUDA_VISIBLE_DEVICES so that the job code ends up
-        ##                                  using the correct cluster-allocated GPUs.
-        ## {{ ram_gb }}             - the amount of RAM needed in GB
-        ## {{ job_dir_abs }}        - absolute path to the job directory
-        ## {{ project_dir_abs }}    - absolute path to the project dir
-        ## {{ job_log_path_abs }}   - absolute path to the log file for the job
-        ## {{ worker_bin_path }}    - absolute path to the cryosparc worker command
-        ## {{ run_args }}           - arguments to be passed to cryosparcw run
-        ## {{ project_uid }}        - uid of the project
-        ## {{ job_uid }}            - uid of the job
-        ## {{ job_creator }}        - name of the user that created the job (may contain spaces)
-        ## {{ cryosparc_username }} - cryosparc username of the user that created the job (usually an email)
-        
-        #PBS -N cryosparc_{{ project_uid }}_{{ job_uid }}
-
-        {%- if num_gpu == 0 %}
-        #PBS -l select=1:ncpus={{ num_cpu }}:mem={{ (ram_gb|float * (ram_gb_multiplier|default(1))|float)|int }}GB
-        #PBS -q cpuQ
-        {%- else %}
-        #PBS -l select=1:ncpus={{ num_cpu }}:ngpus={{ num_gpu }}:mem={{ (ram_gb|float * (ram_gb_multiplier|default(1))|float)|int }}GB
-        #PBS -q gpuQ
-        {%- endif %}
-
-        #PBS -o {{ job_dir_abs }}/cluster.out
-        #PBS -e {{ job_dir_abs }}/cluster.err
-        #PBS -k eod
-
-        {{ run_cmd }}
+        $> cryosparcm start
+        $> cryosparcm status
         ```
 
-    You can double-check the updated lane information in the CryoSPARC WebGUI, under the left menu `More`->`Instance Information`.
+    From CryoSPARC v5, `cryosparcm` refuses to run when `CRYOSPARC_MASTER_HOSTNAME` does not match the node you are on, so the name in `config.sh` must be the login server you start it from.
 
-    ![cryosparc_lane_info](../images/cryosparc_lane_info.png)
-    /// caption
-    Updated TEM-FARM lane information
-    ///
-
-    ![cryosparc_lane_script](../images/cryosparc_lane_script.png)
-    /// caption
-    Updated TEM-FARM cluster submission script
-    ///
+!!! info "Migrating from the old SL7 (Torque) cluster"
+    Instances that still use the SL7-era `TEM-FARM` lane (Torque `#PBS -l nodes=...` syntax) must first be migrated as described in the
+    [al9 guide](https://tem-docs.readthedocs.io/en/al9/faqs/faq/#migrating-cryosparcs-tem-farm-lane-from-old-sl7-to-new-al9-based-cluster).
 
 #### **Resolving the problems on starting and/or restarting CryoSPARC daemons?**
 
@@ -432,11 +305,11 @@
 
     1. Check for updates
 
-        Log in via SSH to the __`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__ server where the cryosparc master is running. 
+        Log in via SSH to the __`tem-login01-el9.sdfarm.kr`__ or __`tem-login02-el9.sdfarm.kr`__ server where the cryosparc master is running. 
         Then run the command below to check for available updates.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm update --check
+        userid@tem-login0[1|2]-el9 $> cryosparcm update --check
         CryoSPARC current version v4.5.3
             update starting on Wed Apr 23 05:35:33 PM KST 2025
 
@@ -449,7 +322,7 @@
         You can also use the `cryosparcm update --list` command to get a full list of available versions.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm update --list
+        userid@tem-login0[1|2]-el9 $> cryosparcm update --list
         CryoSPARC current version v4.5.3
                 update starting on Wed Apr 23 05:41:22 PM KST 2025
 
@@ -497,7 +370,7 @@
         Before updating the cryosparc software, wait for all running cryosparc jobs to complete (or kill them). Also confirm that all cryosparc-related processes (supervisord, mongod, command_core, command_vis, command_rtp, webapp, app, liveapp) have terminated successfully.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm stop
+        userid@tem-login0[1|2]-el9 $> cryosparcm stop
 
         CryoSPARC is running.
         Stopping cryoSPARC
@@ -510,7 +383,7 @@
         database: stopped
         Shut down
 
-        userid@tem-[cs|ui]-al9 $>  ps aux | grep <userid> | grep cryosparc
+        userid@tem-login0[1|2]-el9 $>  ps aux | grep <userid> | grep cryosparc
         userid    2449  0.0  0.0 152792 17480 ?        Ss   Jun24   0:18 python /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/anaconda/envs/cryosparc_master_env/bin/supervisord -c /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/supervisord.conf
         userid    2472  1.2  0.0 1429268 57412 ?       Sl   Jun24  13:19 mongod --dbpath /tem/scratch/<GroupDir>/.cryosparc/cryosparc_database --port 
         userid    2900  0.2  0.0 860572 83028 ?        Sl   Jun24   2:23 python -c import cryosparc_command.command_core as serv; serv.start
@@ -520,20 +393,20 @@
         userid    5625  0.1  0.0 1049868 97640 ?       Sl   Jun24   1:22 /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/cryosparc_app/nodejs/bin/node ./bundle/main.js
         userid    5690  0.2  0.0 1326136 81432 ?       Sl   Jun24   2:12 /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/cryosparc_liveapp/nodejs/bin/node ./bundle/main.js
 
-        userid@tem-[cs|ui]-al9 $> ps aux | grep <userid> | grep -E "cryosparc|node" | awk '{print $2}' | xargs -I{} kill -9 {}
+        userid@tem-login0[1|2]-el9 $> ps aux | grep <userid> | grep -E "cryosparc|node" | awk '{print $2}' | xargs -I{} kill -9 {}
         ```
 
         Find your own cryosparc Unix socket files in the /tmp directory, and delete them with the rm command if present.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cd /tmp
-        userid@tem-[cs|ui]-al9 $> ls -al | grep <userid> | grep sock
+        userid@tem-login0[1|2]-el9 $> cd /tmp
+        userid@tem-login0[1|2]-el9 $> ls -al | grep <userid> | grep sock
 
         srwx------.  1 userid       userid          0 Jun 24 16:39 cryosparc-supervisor-627a9991e2f2f069094732dfd78d1696.sock
         srwx------.  1 userid       userid          0 Jun 24 16:39 mongodb-39031.sock
 
-        userid@tem-[cs|ui]-al9 $> rm cryosparc-supervisor-627a9991e2f2f069094732dfd78d1696.sock
-        userid@tem-[cs|ui]-al9 $> rm mongodb-39031.sock
+        userid@tem-login0[1|2]-el9 $> rm cryosparc-supervisor-627a9991e2f2f069094732dfd78d1696.sock
+        userid@tem-login0[1|2]-el9 $> rm mongodb-39031.sock
         ```
 
     3. Back up cryosparc databases
@@ -541,7 +414,7 @@
         We also strongly recommend backing up your database as described below.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm backup
+        userid@tem-login0[1|2]-el9 $> cryosparcm backup
 
         Backing up to /tem/scratch/<GroupDir>/.cryosparc/cryosparc_database/backup/cryosparc_backup_2021_04_20_15h00.archive
 
@@ -574,8 +447,8 @@
         After backing up your cryosparc database, check the status of the cryosparc daemons and stop them again.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm status
-        userid@tem-[cs|ui]-al9 $> cryosparcm stop
+        userid@tem-login0[1|2]-el9 $> cryosparcm status
+        userid@tem-login0[1|2]-el9 $> cryosparcm stop
         ```
 
     4. Cryosparc master updates
@@ -583,7 +456,7 @@
         To begin automatic master updates to the newest available version of cryosparc, run
 
         ``` bash
-        userid@tem-[cs|ui]-al9$> cryosparcm update
+        userid@tem-login0[1|2]-el9$> cryosparcm update
 
         CryoSPARC current version v4.3.0
                 update starting on Tue Apr 20 15:36:12 KST 2025
@@ -774,14 +647,14 @@
         Or update the master to a specific version.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm update --version=vXX.YY.ZZ
+        userid@tem-login0[1|2]-el9 $> cryosparcm update --version=vXX.YY.ZZ
         ```
 
         After updating the master, check the status of the cryosparc daemons and stop them again so you can reinstall the worker software.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cryosparcm status
-        userid@tem-[cs|ui]-al9 $> cryosparcm stop
+        userid@tem-login0[1|2]-el9 $> cryosparcm status
+        userid@tem-login0[1|2]-el9 $> cryosparcm stop
         ```
         
     5. Cryosparc worker updates
@@ -791,8 +664,8 @@
         If you successfully updated the cryosparc master software above, you'll find the __`cryosparc_worker.tar.gz`__ tarball in the __`/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master`__ directory.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cd /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master
-        userid@tem-[cs|ui]-al9 $> ls -al *.tar.gz
+        userid@tem-login0[1|2]-el9 $> cd /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master
+        userid@tem-login0[1|2]-el9 $> ls -al *.tar.gz
         -rw-r-----. 1 userid userid  823226956 Apr 20 15:42 cryosparc_master.tar.gz
         -rw-r-----. 1 userid userid 1895278500 Apr 20 15:56 cryosparc_worker.tar.gz
         ```
@@ -802,18 +675,18 @@
         If your master installation directory is "cryosparc_master", use these commands.
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cd /tem/scratch/<GroupDir>/.cryosparc
-        userid@tem-[cs|ui]-al9 $> mv cryosparc_worker cryosparc_worker.orig
-        userid@tem-[cs|ui]-al9 $> cp /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/cryosparc_worker.tar.gz /tem/scratch/<GroupDir>/.cryosparc
-        userid@tem-[cs|ui]-al9 $> tar xvfz cryosparc_worker.tar.gz
+        userid@tem-login0[1|2]-el9 $> cd /tem/scratch/<GroupDir>/.cryosparc
+        userid@tem-login0[1|2]-el9 $> mv cryosparc_worker cryosparc_worker.orig
+        userid@tem-login0[1|2]-el9 $> cp /tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/cryosparc_worker.tar.gz /tem/scratch/<GroupDir>/.cryosparc
+        userid@tem-login0[1|2]-el9 $> tar xvfz cryosparc_worker.tar.gz
         ```
 
         Then reinstall all the cryosparc worker software with the following (note that cryosparc 4.3.0+ has a self-contained CUDA SDK, so you don't need to select a CUDA host directory path when installing the worker):
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cd /tem/scratch/<GroupDir>/.cryosparc/cryosparc_worker
-        userid@tem-[cs|ui]-al9 $> eval $(cryosparcm env)
-        userid@tem-[cs|ui]-al9 $> ./install.sh --license $CRYOSPARC_LICENSE_ID
+        userid@tem-login0[1|2]-el9 $> cd /tem/scratch/<GroupDir>/.cryosparc/cryosparc_worker
+        userid@tem-login0[1|2]-el9 $> eval $(cryosparcm env)
+        userid@tem-login0[1|2]-el9 $> ./install.sh --license $CRYOSPARC_LICENSE_ID
         ******* CRYOSPARC SYSTEM: WORKER INSTALLER ***********************
 
         Installation Settings:
@@ -994,10 +867,10 @@
         Once both the master and worker updates are complete, restart the cryosparc instance daemons (assuming the user's CRYOSPARC_BASE_PORT is 39030).
 
         ``` bash
-        userid@tem-[cs|ui]-al9 $> cd ~/
-        userid@tem-[cs|ui]-al9 $> cryosparcm env
-        userid@tem-[cs|ui]-al9 $> cryosparcm status
-        userid@tem-[cs|ui]-al9 $> cryosparcm start
+        userid@tem-login0[1|2]-el9 $> cd ~/
+        userid@tem-login0[1|2]-el9 $> cryosparcm env
+        userid@tem-login0[1|2]-el9 $> cryosparcm status
+        userid@tem-login0[1|2]-el9 $> cryosparcm start
 
         Starting cryoSPARC System master process..
         CryoSPARC is not already running.
@@ -1023,9 +896,9 @@
             http://localhost:39037
 
         From other machines on the network, access cryoSPARC at
-            http://tem-[cs|ui]-al9.gsdc.internal:39030
+            http://tem-login0[1|2]-el9.gsdc.internal:39030
         and access cryoSPARC Live at
-            http://tem-[cs|ui]-al9.gsdc.internal:39036
+            http://tem-login0[1|2]-el9.gsdc.internal:39036
 
 
         Startup can take several minutes. Point your browser to the address
@@ -1037,7 +910,7 @@
 ??? note "How to reset the password of non-administrator user?"
 
     The group representative user (e.g., PI) can reset a CryoSPARC non-admin user's password with the following command.
-    First, log in to the server (__`tem-ui-al9.sdfarm.kr`__ or __`tem-cs-al9.sdfarm.kr`__) where the cryosparc instance runs, using the representative account. 
+    First, log in to the server (__`tem-login01-el9.sdfarm.kr`__ or __`tem-login02-el9.sdfarm.kr`__) where the cryosparc instance runs, using the representative account. 
 
     ```bash
     $> cryosparcm resetpassword --email <email address> --password <newpassword>
@@ -1062,7 +935,11 @@
 
 ??? note "How to address job launch failure?"
 
-    When submitting a CryoSPARC job to the TEM-FARM lane, you may encounter an error like __Failed to launch!__. If so, first check the __`Number of GPUs to parallelize`__ option under `Compute Settings` in the job builder. Unlike Relion, CryoSPARC jobs can't distribute their worker processes across multiple worker nodes—every job runs on a single CPU or GPU node. So keep the maximum number of GPUs used to parallelize a job below 2.
+    When submitting a CryoSPARC job to the TEM-FARM lane, you may encounter an error like __Failed to launch!__. If so, first check the __`Number of GPUs to parallelize`__ option under `Compute Settings` in the job builder. Unlike Relion, CryoSPARC jobs can't distribute their worker processes across multiple worker nodes—every job runs on a single CPU or GPU node.
+
+    On the el9 cluster each GPU node has one physical card, and on most nodes that card is split into two MIG instances. A CryoSPARC job can use only one MIG instance, so **set `Number of GPUs to parallelize` to 1** (see [Batch Queues — MIG](../batch/queue.md#mig-multi-instance-gpu)).
+
+    <!-- TODO(el9): verify on tem-vm that a 2-GPU CryoSPARC job on a MIG node fails or uses one instance, and adjust the wording. -->
 
     ![cryosparc-maxgpus](../images/cryosparc-maxgpus.png)
 

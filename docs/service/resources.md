@@ -9,15 +9,15 @@ Overall architecture of GSDC TEM Computing and Storage Resources (including Data
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| __tem-ui-al9.sdfarm.kr__ | Intel Xeon 3.1GHz 18Core * 2CPUs, 384GB Memory                          | 72 Cores (w/ HT)      |
-| __tem-cs-al9.sdfarm.kr__ | Intel Xeon 2.7GHz 18Core * 2CPUs, 384GB Memory                          | 72 Cores (w/ HT)      |
+| __tem-login01-el9.sdfarm.kr__ | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)             | Login, job submission, CryoSPARC master |
+| __tem-login02-el9.sdfarm.kr__ | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)             | Login, job submission, CryoSPARC master |
 
 
 ## Data Transfer(Mover) Servers
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| __tem-dm-al9.sdfarm.kr__   | Intel Xeon 3.1GHz 18Core * 2CPUs, 384GB Memory                          | SFTP, GridFTP         |
+| __tem-dm-el9.sdfarm.kr__   | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)                | SFTP (Globus: in preparation) |
 | tem-dtn-el7                | Intel Xeon 2.7GHz 18Core * 2CPUs, 384GB Memory<br>(only visible to CryoEM sites)                      | Rclone, GridFTP       |
 
 
@@ -25,17 +25,19 @@ Overall architecture of GSDC TEM Computing and Storage Resources (including Data
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| tem-ce-al9                 | Intel Xeon 2.7GHz 18Core * 2CPUs, 384GB Memory                          | PBSPro batch scheduler|
+| tem-ce01-el9           | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)                    | OpenPBS 23.06 batch scheduler |
 
 
 ## Computing Resources
 
 | Server Name                           | Specification                                                 | Remarks          |
 | ------------------------------------- | ------------------------------------------------------------- | ---------------- |
-| tem-cpu[00-11]-al9                    | Intel Xeon 2.6GHz 14Core * 2CPUs, up to 187GB memory per node (`mem=`) | 336 Cores total<br>12 nodes  |
-| tem-gpu[01-02,05-12]-al9              | :material-check: up to 250~376GB memory per node (`mem=`) <br> :material-check: Nvidia P40, P100, V100, A100 GPUs          | 300 Cores total<br>26 GPUs total<br>10 nodes  |
+| tem-cpu[01-12]-el9                    | AMD x86_64, 40 vCPUs per node (virtual machine)               | 12 nodes         |
+| tem-gpu[01-12]-el9                    | :material-check: NVIDIA RTX PRO 6000 Blackwell 96GB, one card per node<br>:material-check: MIG-partitioned into two 48GB GPU instances on most nodes | 12 nodes<br>12 physical GPUs |
 
-Per-node cores, memory and GPU models are listed in [Batch Queues](../batch/queue.md).
+<!-- TODO(el9): fill in per-node cores/memory as PBS reports them (pbsnodes -av: resources_available.ncpus/mem/ngpus) and the totals. -->
+
+All compute nodes are virtual machines. Per-node cores, memory and the number of schedulable GPUs are listed in [Batch Queues](../batch/queue.md).
 
 
 ## Storage Resources

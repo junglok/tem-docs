@@ -1,5 +1,9 @@
 # TEM Data Analysis Tools
 
+<!-- TODO(el9): module names were derived from automation-9 inventories/tem-vm/group_vars/all/apps.yml and the role naming patterns. Check them against `module avail` on tem-login01-el9 — especially the RELION intel-compiler version, the gctffind/motioncor3/relion CUDA suffixes, and the deepEMhancer/cryoDRGN cuda-*.x labels. -->
+
+GPU builds come in two CUDA flavours, **12.8** and **13.5**. Both run on the el9 GPU nodes (NVIDIA RTX PRO 6000 Blackwell); if a program misbehaves with one, try the other.
+
 ## **AreTomo**
 
 **Description**
@@ -11,11 +15,10 @@
 ???+ note "ModulePaths for AreTomo"
 
     ```bash
-    apps/aretomo/1.3.4/gpu/cuda-11.8
-    apps/aretomo2/1.1.2/gpu/cuda-11.8
-    apps/aretomo2/1.1.2/gpu/cuda-12.6
-    apps/aretomo3/2.0.3/gpu/cuda-11.8
-    apps/aretomo3/2.0.3/gpu/cuda-12.6    
+    apps/aretomo2/1.1.3/gpu/cuda-12.8
+    apps/aretomo2/1.1.3/gpu/cuda-13.5
+    apps/aretomo3/2.3.3/gpu/cuda-12.8
+    apps/aretomo3/2.3.3/gpu/cuda-13.5
     ```
 
 ## **CisTEM**
@@ -46,7 +49,7 @@
 ???+ note "ModulePaths for cryoDRGN"
 
     ```bash
-    apps/cryodrgn/4.3.0/gpu/cuda-12.x
+    apps/cryodrgn/4.3.1/gpu/cuda-13.x
     ```
 
 ## **CrYOLO**
@@ -62,6 +65,9 @@
     ```bash
     apps/cryolo/1.9.9/gpu/cuda-11.x
     ```
+
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
 
 ## [**CryoSPARC**](../apps/cryosparc.md)
 
@@ -89,7 +95,6 @@
 
     ```bash
     apps/ctffind/4.1.14/cpu/gcc-11.5.0
-    apps/ctffind/4.1.14/cpu/intel-compiler-2024.0.2
     ```
 
 ## **deepEMhancer**
@@ -103,12 +108,15 @@
 ???+ note "ModulePaths for deepEMhancer"
 
     ```bash
-    apps/deepemhancer/0.17/gpu/cuda-11.x
+    apps/deepemhancer/0.18/gpu/cuda-12.x
     ```
 
 ## **Dynamo**
 
 TBD
+
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
 
 ## **EMRNA**
 
@@ -124,6 +132,9 @@ TBD
     apps/emrna/1.5/gpu/cuda-11.1
     ```
 
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+
 ## **EternaFold**
 
 **Description**
@@ -138,6 +149,9 @@ TBD
     apps/eternafold/1.3.1/cpu/gcc-11.5.0
     ```
 
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+
 ## **GCtfFind**
 
 **Description**
@@ -149,8 +163,8 @@ TBD
 ???+ note "ModulePaths for GCtfFind"
 
     ```bash
-    apps/gctffind/1.0.0/gpu/cuda-11.8
-    apps/gctffind/1.0.0/gpu/cuda-12.6
+    apps/gctffind/1.2.6/gpu/cuda-12.8
+    apps/gctffind/1.2.6/gpu/cuda-13.5
     ```
 
 ## **IMOD**
@@ -167,6 +181,9 @@ TBD
     apps/imod/5.1.1/gpu/cuda-12.6
     ```
 
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+
 ## **IsoNet**
 
 **Description**
@@ -182,6 +199,9 @@ TBD
     apps/isonet/0.3.0/gpu/cuda-12.5
     ```
 
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+
 ## **MotionCor**
 
 **Description**
@@ -194,9 +214,8 @@ TBD
 ???+ note "ModulePaths for MotionCor"
 
     ```bash
-    apps/motioncor2/1.6.4/gpu/cuda-11.8
-    apps/motioncor3/1.1.1/gpu/cuda-11.8
-    apps/motioncor3/1.1.1/gpu/cuda-12.6
+    apps/motioncor3/1.2.4/gpu/cuda-12.8
+    apps/motioncor3/1.2.4/gpu/cuda-13.5
     ```
 
 ## **PyEM**
@@ -210,7 +229,7 @@ TBD
 ???+ note "ModulePaths for PyEM"
 
     ```bash
-    apps/pyem/0.65
+    apps/pyem/0.69
     ```
 
 ## **PyTOM**
@@ -228,6 +247,9 @@ TBD
     apps/pytom/1.1/gpu/cuda-12.x
     ```
 
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+
 ## [**Relion**](../apps/relion.md)
 
 **Description**
@@ -241,14 +263,13 @@ TBD
 
     ```bash
     apps/relion/4.0.1/cpu/gcc-11.5.0
-    apps/relion/4.0.1/cpu/intel-compiler-2024.0.2
-    apps/relion/4.0.1/gpu/cuda-11.8
-    apps/relion/4.0.1/gpu/cuda-12.6
-
-    apps/relion/5.0.0/cpu/gcc-11.5.0
-    apps/relion/5.0.0/cpu/intel-compiler-2024.0.2
-    apps/relion/5.0.0/gpu/cuda-11.8
-    apps/relion/5.0.0/gpu/cuda-12.6
+    apps/relion/4.0.1/cpu/intel-compiler-<version>
+    apps/relion/4.0.1/gpu/cuda-12.8
+    apps/relion/4.0.1/gpu/cuda-13.5
+    apps/relion/5.0.1/cpu/gcc-11.5.0
+    apps/relion/5.0.1/cpu/intel-compiler-<version>
+    apps/relion/5.0.1/gpu/cuda-12.8
+    apps/relion/5.0.1/gpu/cuda-13.5
     ```
 
 ## **ResMap**
@@ -290,11 +311,9 @@ TBD
 ???+ note "ModulePaths for Topaz"
 
     ```bash
-    apps/topaz/0.2.5/gpu/cuda-11.8
-    apps/topaz/0.2.5/gpu/cuda-12.4
-
-    apps/topaz/0.3.1/gpu/cuda-11.8
-    apps/topaz/0.3.1/gpu/cuda-12.4
+    apps/topaz/0.2.5/gpu/cuda-12.8
+    apps/topaz/0.3.1/gpu/cuda-12.8
+    apps/topaz/0.3.21/gpu/cuda-12.8
     ```
 
 ## **Topaz for CryoSPARC**
@@ -311,7 +330,8 @@ TBD
     apps/topaz/0.2.5a/gpu/cuda-11.3
     ```
 
-
+!!! warning "Not yet available on the el9 cluster"
+    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
 
 ## **Topaz for Picking Filaments**
 
@@ -324,8 +344,7 @@ TBD
 ???+ note "ModulePaths for Topaz filaments picking"
 
     ```bash
-    apps/topaz/0.2.5_filaments/gpu/cuda-11.8
-    apps/topaz/0.2.5_filaments/gpu/cuda-12.4
+    apps/topaz/0.2.5_filaments/gpu/cuda-12.8
     ```
 
 ## **Unblur**

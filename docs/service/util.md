@@ -3,7 +3,7 @@
 ## **cluster.quota**
 
 Run the `cluster.quota` command to check storage quota limits and usage on the Lustre filesystem (`/tem`).
-This tool is available on **every node you can log in to** — all three login nodes and both data transfer nodes.
+This tool is available on **every node you can log in to** — both login nodes and the data transfer node.
 
 It shows three sections — your home directory, your group's scratch directories, and site archive
 directories — but **only the ones you have permission to read**. Directories belonging to other users
@@ -16,6 +16,8 @@ $> which cluster.quota
 
 ### **Basic usage**
 
+<!-- TODO(el9): replace this example with real tem-vm output (cluster.quota --no-color on tem-login01-el9). The tool still prints the al9 guide URL — automation-9 tools/cluster.quota needs the el9 URL for tem-vm. -->
+
 ```bash
 $> cluster.quota
 
@@ -24,7 +26,7 @@ $> cluster.quota
   └───────────────────────────────────┘
 
   파일시스템 /tem   2.7P / 7.1P  ███████▍···········  39%
-  실행        <UserID> @ tem-cs-al9   2026-10-13 13:23
+  실행        <UserID> @ tem-login01-el9   2026-10-13 13:23
 
   ┌───────────┐
   │ 사용자 홈   │
@@ -114,7 +116,7 @@ $> cluster.quota --json | python3 -c 'import json,sys; [print(e["path"], e["quot
 ## **cluster.monitor**
 
 Run the `cluster.monitor` command to watch the utilization of all compute nodes and the jobs currently
-running on them. This tool is available on all login nodes and on the `tem-dm-al9` data transfer node.
+running on them. This tool is available on both login nodes and on the `tem-dm-el9` data transfer node.
 
 It refreshes automatically every 10 seconds and is interactive. Unlike a plain node listing, it shows
 **per-job host memory and GPU memory**, so you can see how much of what you requested a job is
@@ -129,47 +131,23 @@ $> which cluster.monitor
 
 ```bash
 $> cluster.monitor
-
-  ┌─────────────────────────────────────────────────┐
-  │ GSDC TEM 클러스터 모니터    2026-10-13 13:23:53     │
-  └─────────────────────────────────────────────────┘
-──────────────────────────────────────────────────────────────────────────────────────────────────────
-  ┌────────┐
-  │ 포화도  │
-  └────────┘
-
-  CPU 계산노드[12대]  ············  가동 0/12대
-  GPU 계산노드[10대]  ······▂▂··    가동 2/10대
-
-  ┌───────────────┐
-  │ 클러스터 노드    │
-  └───────────────┘
-
-NODE           QUEUE STATE    GPU             GPU MODEL/MEM      CPU                 MEM GiB T/U/F   TREND(코어)
-──────────────────────────────────────────────────────────────────────────────────────────────────────
-tem-cpu00-al9  cpuQ  free     n/a   ········· -                  28/0/28 ···········  187/   0/ 187  ················▁
-...
-tem-gpu09-al9  gpuQ  free     2/1/1 ████▋···· P40 2.2G (12s)     28/6/22 ██▍········  250/ 160/  90  ················▂
-tem-gpu10-al9  gpuQ  free     2/2/0 █████████ P40 5.6G (6s)      28/6/22 ██▍········  250/ 192/  58  ················▂
-tem-gpu11-al9  gpuQ  free     4/0/4 ········· A100 80G 0.0G (23… 32/0/32 ···········  376/   0/ 376  ················▁
-tem-gpu12-al9  gpuQ  free     4/0/4 ········· A100 80G 0.0G (14… 32/0/32 ···········  376/   0/ 376  ················▁
-──────────────────────────────────────────────────────────────────────────────────────────────────────
-  [CPU]     12 /    636 cores  (  1.9 %)  ▉·······································
-  [GPU]      3 /     26 ea     ( 11.5 %)  ████▋···································
-  [MEM]    352 /   5755 GiB    (  6.1 %)  ██▌·····································
-──────────────────────────────────────────────────────────────────────────────────────────────────────
-  ┌─────────────────────────────┐
-  │ 실행 중 3건 / 대기·기타 0건      │
-  └─────────────────────────────┘
-
-JOB_ID            OWNER        QUEUE JOB_NAME               CPU  Host-Mem(Used/Requeste… GPU-Mem(Used)         ELAPSED
-90411.tem-ce-al9  <UserID>     gpuQ  cryosparc_P19_J71        4   75.9/144.0G █████▍····   2.0G (1p)          03:38:19
-                                     └ tem-gpu10-al9/0*4 (mem 75.9G)
-90412.tem-ce-al9  <UserID>     gpuQ  cryosparc_P19_J72        2   47.8/ 48.0G ██████████   3.6G (1p)          03:32:45
-                                     └ tem-gpu10-al9/1*2 (mem 47.8G)
-──────────────────────────────────────────────────────────────────────────────────────────────────────
-  [f] 갱신  [j] job  [n] 노드  [g] GPU 상세  [c] 색상  [q] 종료   — 10초마다 자동 갱신
 ```
+
+The screen has three parts, top to bottom:
+
+1. **Summary** — a saturation strip (one cell per node) next to the CPU / GPU / memory totals of the whole cluster.
+   An alert line appears under the title only when something needs attention: nodes that are down or offline,
+   stale GPU readings, jobs using more memory than they requested, or jobs that received a GPU but have not used it for 10 minutes.
+2. **Node tables** — GPU nodes and CPU nodes. On a terminal at least 140 columns wide the two tables are drawn side by side
+   (GPU on the left, CPU on the right); on a narrower terminal they are stacked in one table, GPU nodes first.
+3. **Job table** — running and queued jobs with their host-memory and GPU-memory use, and the nodes allocated to each job.
+
+When the node and job tables do not fit the terminal height (and it is at least 150 columns wide), the screen switches to a
+**side-by-side view**: nodes on the left, jobs on the right. Press `v` to cycle between automatic, table and side-by-side views.
+
+In the interactive view, newly started jobs and nodes whose state changed are highlighted for one refresh, and the title bar counts the jobs that finished.
+
+<!-- TODO(el9): add a real example (cluster.monitor --once --no-color --width 140 on tem-login01-el9). The al9 example was removed — it showed the old P40/A100 nodes. -->
 
 ### **Interactive keys**
 
@@ -178,7 +156,8 @@ JOB_ID            OWNER        QUEUE JOB_NAME               CPU  Host-Mem(Used/R
 | `f` | Refresh now, without waiting for the next automatic update |
 | `j` | Show / hide the job table |
 | `n` | Show / hide the node table |
-| `g` | Show / hide per-GPU detail (which process is using which card) |
+| `v` | Cycle the layout: automatic → table → side-by-side |
+| `g` | Show / hide per-GPU detail (which process is using which card or MIG instance) |
 | `c` | Toggle colour |
 | `q` | Quit (`Ctrl-C` also works) |
 
@@ -188,11 +167,15 @@ JOB_ID            OWNER        QUEUE JOB_NAME               CPU  Host-Mem(Used/R
 |---|---|
 | `--once` | Print one frame and exit. Use this when piping to a file or another command. |
 | `--interval N` | Automatic refresh period in seconds (default `10`). |
+| `--view {auto,table,side}` | Start in the given layout. `auto` (default) picks side-by-side when the tables do not fit the screen height. |
 | `--gpu-detail` | Start with the per-GPU detail section already open. |
 | `--no-jobs` | Start with the job table hidden. |
 | `--no-gpu-probe` | Skip GPU collection entirely and show PBS information only. Fastest. |
-| `--width N` | Force the table width instead of following the terminal. |
+| `--width N` / `--height N` | Force the screen width / height instead of following the terminal. |
 | `--no-color` | Disable colour. |
+| `--color always` | Keep colour even when piping, e.g. `cluster.monitor --once --color always \| less -R`. |
+| `--style {auto,fancy,plain}` | `fancy` draws title bars, panel borders and striped rows; `plain` is the older, undecorated look. `auto` (default) decorates when colour is on. |
+| `--ascii` | Draw borders and bars with ASCII characters. Use this if the tables look misaligned (e.g., PuTTY or iTerm2 with East Asian ambiguous-width characters drawn double-width). |
 | `-h`, `--help` | Show the option list. |
 
 ```bash
@@ -214,7 +197,7 @@ $> cluster.monitor --gpu-detail
     - `job-busy` : all of the node's resources are allocated
     - `offline` : running jobs continue, but no new jobs will be placed (maintenance, reboot, fault)
     - `down` : the node is unavailable
-* **GPU** : total / in use / free card count, with a bar
+* **GPU** : total / in use / free GPU count, with a bar. On MIG nodes each 48GB MIG instance counts as one GPU
 * **GPU MODEL/MEM** : the card model as reported by the driver, and GPU memory currently in use.
   `(12s)` is how old the reading is
 * **CPU** : total / in use / free cores
@@ -223,19 +206,18 @@ $> cluster.monitor --gpu-detail
 * **Host-Mem(Used/Requested)** : how much host memory the job is actually using against what it
   requested with `-l mem=`. A full bar means the job is close to its limit and may be killed
 * **GPU-Mem(Used)** : GPU memory the job holds, and the number of processes (`1p`)
-* The line under each job (`└ tem-gpu10-al9/1*2`) lists the nodes allocated to it, in
-  `node/slot*cores` form
+* The nodes allocated to each job are listed in `node/slot*cores` form (e.g. `tem-gpu05-el9/0*8`) —
+  at the end of the job line on a wide terminal, or on the line under the job on a narrow one
 
 !!! tip "Use it to size your next job"
     If `Host-Mem(Used/Requested)` is consistently far below what you asked for, you are reserving
     memory that other jobs could use, and your job may wait longer in the queue than necessary.
     If the bar is full, raise `-l mem=` before the job is killed for exceeding its limit.
 
-!!! note "Node specifications are not uniform"
-    CPU nodes have 28 cores and accept up to 187 GB each, but GPU nodes differ — both in card model (P100 16GB
-    through A100 80GB) and in host memory (up to 250 GB on `tem-gpu09`/`tem-gpu10`, 375–376 GB elsewhere;
-    see [Batch Queues](../batch/queue.md)).
-    Check the node your job landed on before concluding that a failure is a program bug.
+!!! note "GPU nodes are not uniform"
+    All GPU nodes have the same card (NVIDIA RTX PRO 6000 Blackwell 96GB), but most of them split it into two 48GB
+    MIG instances while `tem-gpu[01-04]-el9` give the whole card to one job (see [Batch Queues](../batch/queue.md)).
+    Check which node and GPU your job landed on before concluding that a failure is a program bug.
 
 ## **TMUX**
 
@@ -245,25 +227,51 @@ This is useful for running multiple programs over a single connection, such as w
 Tmux also decouples your programs from the main terminal, protecting them from accidental disconnects. You can detach tmux from the current terminal, 
 and your programs will keep running safely in the background. Later, you can reattach tmux to the same or a different terminal.
 
-### **Get started with tmux**
+### **Automatic tmux session at login**
 
-When you log in to the login server, a tmux session is created by default for your convenience.
-If the default session isn't active, type `tmux` to start one. This command launches a tmux server, creates a session with a single window, and attaches to it.   
+On the login nodes (`tem-login01-el9`, `tem-login02-el9`) and the data transfer node (`tem-dm-el9`), **every interactive SSH login starts a new tmux session** for you.
 
-![alt text](../images/tmux-1.png)
-/// caption
-Default tmux session (session number is 22 in this example)
-///
+* Only interactive logins are affected. `scp`, `sftp`, `rsync` and `ssh <node> <command>` are not.
+* When you close the last window of the session (`exit`), the SSH login ends as well.
+* When you **detach** (`Ctrl-b` then `d`), the SSH login also ends, but the session and the programs in it keep running on that node.
+  Log in to **the same node** again and run `tmux attach` (or `tmux attach -t <session>`) to get back to it.
+* Sessions live on the node where they were created. A session started on `tem-login01-el9` cannot be attached from `tem-login02-el9`.
+
+!!! note "Login messages are hidden behind tmux"
+    Because tmux takes over the screen right after login, you may not see the login message (MOTD). Run `cat /etc/motd /etc/motd.d/*` to read it.
+
+### **Session lock**
+
+A tmux session **locks itself after 30 minutes without input**, to protect a terminal you left unattended.
+You can also lock it at any time with **`Ctrl-b`** then **`X`** (capital X).
+
+To unlock, type your **login password** at the prompt. 
+
+<!-- TODO(el9): confirm the vlock prompt on tem-vm for OTP accounts — password only, or password + OTP (automation-9 PLAN M5-11 "남음"). -->
+
+!!! info
+    The lock protects an unattended screen; it does not stop the programs running in the session. They keep running while the session is locked.
+
+### **Turning the automatic session off**
+
+If tmux gets in the way — for example in the VS Code remote terminal, or when you run X11 GUI programs
+(a reattached session may keep an old `DISPLAY` value) — create an empty `~/.notmux` file in your home directory:
+
+```bash
+$> touch ~/.notmux
+```
+
+Your next login starts a plain shell. Remove the file (`rm ~/.notmux`) to turn the automatic session back on.
+You can still start tmux yourself at any time by typing `tmux`.
 
 ### **Listing all the tmux sessions**
 
-To list all tmux sessions created by a user, type **`tmux ls`**.
+To list all tmux sessions you have on the current node, type **`tmux ls`**.
 
 ```bash
 $> tmux ls
-2: 9 windows (created Tue Mar 11 12:35:06 2025) (attached)
-21: 1 windows (created Thu Mar 20 09:21:30 2025)
-22: 1 windows (created Thu Mar 20 13:02:43 2025) (attached)
+0: 1 windows (created Mon Dec  8 09:21:30 2026)
+1: 2 windows (created Mon Dec  8 13:02:43 2026) (attached)
 ```
 
 ### **Switching between tmux sessions or windows**
@@ -272,49 +280,25 @@ Tmux operates through keybindings (keyboard shortcuts) triggered by pressing the
 
 By default, the prefix is **`Ctrl+b`**. After that, for instance, press **`c`** to create a new window in the current session.
 
-To switch between tmux sessions (or windows), press **`Ctrl+b`**, then **`w`**.
-
-```bash
-(0)   - 2: 9 windows (attached)
-(1)   ├─> 1: USERID@tem-cs-al9:/tem/home/USERID(bash)~: "tem-cs-al9.sdfarm.kr"
-(2)   ├─> 2: USERID@tem-cs-al9:/tem/home/USERID(bash)~: "tem-cs-al9.sdfarm.kr"
-(3)   ├─> 3: USERID@tem-cs-al9:/tem/home/USERID(bash)~: "tem-cs-al9.sdfarm.kr"
-(4)   ├─> 4: USERID@tem-cs-al9:/tem/home/USERID(bash)~*: "tem-cs-al9.sdfarm.kr"
-(5)   ├─> 5: USERID@tem-ce-al9:/tem/el9/applications(bash)~: "tem-cs-al9.sdfarm.kr"
-(6)   ├─> 6: USERID@tem-cs-al9:/tem/home/USERID(bash)~: "tem-cs-al9.sdfarm.kr"
-(7)   ├─> 7: USERID@tem-cs-al9:/tem/home/USERID(bash)~: "tem-cs-al9.sdfarm.kr"
-(8)   ├─> 8: USERID@tem-cs-al9:/tem/home/USERID(python ./pbspro_client.py)#~: "tem-cs-al9.sdfarm.kr"
-(9)   └─> 9: USERID@tem-cs-al9:/tem/home/USERID(bash)~-: "tem-cs-al9.sdfarm.kr"
-(M-a) - 21: 1 windows
-(M-b) └─> 1: USERID@tem-cs-al9:/tmp(bash)~*: "tem-cs-al9.sdfarm.kr"
-(M-c) - 22: 1 windows (attached)
-(M-d) └─> 1: USERID@tem-cs-al9:/tem/home/USERID(bash)*: "tem-cs-al9.sdfarm.kr"
-```
-
+To switch between tmux sessions (or windows), press **`Ctrl+b`**, then **`w`**, select one with the arrow keys and press `Enter`.
 
 ### **Useful keybindings**
 
-Tmux provides several keybindings for running commands quickly in a session. Here are some of the most useful ones.
+The cluster uses tmux's standard keybindings, plus `X` for locking the session. Press the prefix (`Ctrl-b`) first, then:
 
-```bash
-Tmux prefix key: Ctrl-b
-Key bindings after prefix:
-    - ? : Show key bindings except copy-mode keys
-    - / : Show key bindings
-    - c : New window
-    - w : Choose window tree
-    - % : Dynamic split window
-    - ' : Horizontal split window
-    - - : Vertical split window
-    - z : Zoom pane
-    - \ : Dump current pane to file at home
-    - | : Pipe current pane output to file at home
-    - Alt-s : Synchronize panes
-    - Alt-m : Toggle mouse use (on, off)
-    - Alt-x : Kill current pane
-    - Alt-Shift-X : Kill current window
-    - Alt-Ctrl-x : Kill current session
-    - ` : Switch to app launcher
-    - ? : Show man
-    - m : Show MOTD
-```
+| Key | Action |
+|---|---|
+| `c` | New window |
+| `n` / `p` | Next / previous window |
+| `w` | Choose a session or window from a tree |
+| `%` | Split the pane left and right |
+| `"` | Split the pane top and bottom |
+| arrow keys | Move between panes |
+| `z` | Zoom the current pane in / out |
+| `[` | Scroll mode (move with arrow keys or `PgUp`/`PgDn`, `q` to leave) |
+| `d` | Detach — the session keeps running; the SSH login ends |
+| `x` / `&` | Close the current pane / window |
+| `X` | Lock the session (unlock with your login password) |
+| `?` | Show all keybindings |
+
+You can add your own settings in `~/.tmux.conf`.

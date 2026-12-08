@@ -1,6 +1,12 @@
 # **Welcome to GSDC TEM Users Guide**
 
-This is the GSDC TEM Users Guide for the new AlmaLinux 9.x based TEM cluster.
+This is the GSDC TEM Users Guide for the **new AlmaLinux 9.8 based TEM cluster** (login nodes `tem-login01-el9.sdfarm.kr` and `tem-login02-el9.sdfarm.kr`).
+
+!!! warning "Which cluster are you using?"
+
+    This guide (`el9`) covers the new cluster. If you log in to `tem-ui-al9.sdfarm.kr` or `tem-cs-al9.sdfarm.kr`, you are on the current production cluster — see the [AlmaLinux 9.x based GSDC TEM Users Guide (al9)](https://tem-docs.readthedocs.io/en/al9/) instead.
+
+    The two clusters share the same storage (`/tem/home`, `/tem/scratch`, `/tem/archive`), but their software, batch system and jobs are separate: a job submitted on one cluster is not visible on the other.
 
 For the guide covering the old ScientificLinux 7.x based system, see [Scientific Linux 7.x based GSDC TEM Users Guide](https://tem-docs.readthedocs.io/en/el7/).
 
@@ -29,8 +35,9 @@ For the guide covering the old ScientificLinux 7.x based system, see [Scientific
 
 ## **Change Log**
 
+* `2026-12-08` - Guide for the new AlmaLinux 9.8 based cluster (`el9`) started from the al9 guide
 * `2026-11-11` - Account and research group requests moved to [GSDC DigitalHub Portal](https://portal.gsdc.kr). See [Requesting Accounts](account/account.md)
-* `2026-10-14` - cluster.status/cluster.mydata deprecated. Use [cluster.monitor](https://tem-docs.readthedocs.io/en/al9/service/util/#clustermonitor)/[cluster.quota](https://tem-docs.readthedocs.io/en/al9/service/util/#clusterquota) instead.
+* `2026-10-14` - cluster.status/cluster.mydata deprecated. Use [cluster.monitor](service/util.md#clustermonitor)/[cluster.quota](service/util.md#clusterquota) instead.
 * `2026-10-01` - Technical support requests moved to [GSDC DigitalHub Portal](https://portal.gsdc.kr) (e-mail ticketing deprecated)
 * `2026-10-01` - CryoSPARC and its FAQs modified (for CRYOSPARC_MASTER_HOSTNAME change and also SSH tunneling method)
 * `2026-07-28` - CryoDRGN, DeepEMHancer added for analysis tools
