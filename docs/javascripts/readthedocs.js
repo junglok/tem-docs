@@ -1,12 +1,7 @@
-document.addEventListener("DOMContentLoaded", function(event) {
-    // Trigger Read the Docs' search addon instead of Material MkDocs default
-    document.querySelector(".md-search__input").addEventListener("focus", (e) => {
-      const event = new CustomEvent("readthedocs-search-show");
-      document.dispatchEvent(event);
-    });
-  });
-  
-  
+// Search uses Zensical's built-in search. The old hook that redirected the Material search box
+// (.md-search__input) to the Read the Docs search addon was removed: Zensical has no such input.
+
+
   // Use CustomEvent to generate the version selector
   document.addEventListener(
           "readthedocs-addons-data-ready",
@@ -29,5 +24,6 @@ document.addEventListener("DOMContentLoaded", function(event) {
     </ul>
   </div>`;
   
-            document.querySelector(".md-header__topic").insertAdjacentHTML("beforeend", versioning);
+            const topic = document.querySelector(".md-header__topic");
+            if (topic) topic.insertAdjacentHTML("beforeend", versioning);
    });

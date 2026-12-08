@@ -4,8 +4,11 @@ build:
   tools:
     python: "3"
   jobs:
-    pre_install:
-      - pip install mkdocs-material
-      - pip install mkdocs-glightbox
-mkdocs:
-  configuration: mkdocs.yml
+    install:
+      - pip install zensical==0.1.5
+    build:
+      html:
+        - zensical build
+    post_build:
+      - mkdir -p $READTHEDOCS_OUTPUT/html/
+      - cp --recursive site/* $READTHEDOCS_OUTPUT/html/
