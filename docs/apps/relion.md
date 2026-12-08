@@ -60,7 +60,7 @@ All Relion job templates (also known as standard submission scripts) for PBSPro 
 
 **/tem/el9/templates/relion**
 
-<!-- File list: ls /tem/el9/templates/relion on tem-login01-el9, 2026-12-08. TODO(el9): the `cat` example below still shows the al9 template body — replace it with `cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda13.bash`. -->
+<!-- File list: ls /tem/el9/templates/relion on tem-login01-el9, 2026-12-08. The `cat` example below is real output (same day). -->
 
 ``` bash
 $> cd /tem/el9/templates/relion
@@ -96,8 +96,9 @@ $> cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda13.bash
 ### the number of processes per each node (XXXextra2XXX)
 ### the number of GPUs per each node (XXXextra3XXX)
 ### and the size of required memory per each node (GB, XXXextra4XXX)
-
 #PBS -l select=XXXextra1XXX:ncpus=XXXextra2XXX:ngpus=XXXextra3XXX:mem=XXXextra4XXXGB:mpiprocs=XXXextra2XXX
+
+
 #PBS -o XXXoutfileXXX
 #PBS -e XXXerrfileXXX
 
@@ -106,7 +107,20 @@ $> cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda13.bash
 ###########################################################
 ### Print Environment Variables
 ###########################################################
-... <omitted>
+echo ------------------------------------------------------
+echo -n 'Job is running on node '; cat $PBS_NODEFILE
+echo ------------------------------------------------------
+echo PBS: qsub is running on $PBS_O_HOST
+echo PBS: originating queue is $PBS_O_QUEUE
+echo PBS: executing queue is $PBS_QUEUE
+echo PBS: working directory is $PBS_O_WORKDIR
+echo PBS: execution mode is $PBS_ENVIRONMENT
+echo PBS: job identifier is $PBS_JOBID
+echo PBS: job name is $PBS_JOBNAME
+echo PBS: node file is $PBS_NODEFILE
+echo PBS: current home directory is $PBS_O_HOME
+echo PBS: PATH = $PBS_O_PATH
+echo ------------------------------------------------------
 
 ###########################################################
 # Switch to the working directory;
