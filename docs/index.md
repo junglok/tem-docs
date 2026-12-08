@@ -8,8 +8,6 @@ This is the GSDC TEM Users Guide for the **new AlmaLinux 9.8 based TEM cluster**
 
     The two clusters share the same storage (`/tem/home`, `/tem/scratch`, `/tem/archive`), but their software, batch system and jobs are separate: a job submitted on one cluster is not visible on the other.
 
-For the guide covering the old ScientificLinux 7.x based system, see [Scientific Linux 7.x based GSDC TEM Users Guide](https://tem-docs.readthedocs.io/en/el7/).
-
 ## **Notice**
 
 ???+ tip "Unified technical support to request the support for resolving technical problems/errors using GSDC services"
