@@ -38,8 +38,6 @@ To create and manage your own Conda environments, add a writable `envs` director
 
 ## Step 1: Load the Conda Module
 
-<!-- TODO(el9): confirm the `conda --version` output below on tem-vm. -->
-
 Before using Conda, load its module:
 
 ```bash
@@ -49,8 +47,11 @@ module load miniconda3/py312_26.9.4-0
 Verify that Conda is available:
 
 ```bash
-conda --version
-# conda 26.9.4
+$> conda --version
+conda 26.9.4
+$> conda config --show channels
+channels:
+  - conda-forge
 ```
 
 ---
