@@ -1,6 +1,6 @@
 # Environment Modules
 
-<!-- TODO(el9): `module avail` below is real tem-vm output (tem-login01-el9, 2026-12-08). The other examples (overview, keyword, spider, show, help, list after load) were adapted to the el9 module names by hand — replace them with real output, especially `module show` (depends_on list) and `module list` after loading RELION. -->
+<!-- `module avail` and `module show` below are real tem-vm output (tem-login01-el9, 2026-12-08); `module overview` and `module help` were derived from them. TODO(el9): keyword, spider and the `module list` after loading RELION were adapted by hand — replace with real output. -->
 
 ## Overview
 
@@ -206,16 +206,15 @@ There are several ways to use the show sub-command to view a modulefile's conten
 
     ```bash
     $> module show apps/relion/5.0.1/gpu/cuda-13.5
-    ------------------------------------------------------------------------------
-    /tem/el9/system/lmod/9.4.5/modulefiles/applications/apps/relion/5.0.1/gpu/cuda-13.5.lua:
-    ------------------------------------------------------------------------------
+    -------------------------------------------------------------------------------------------------------------------------------
+       /tem/el9/system/lmod/9.4.5/modulefiles/applications/apps/relion/5.0.1/gpu/cuda-13.5.lua:
+    -------------------------------------------------------------------------------------------------------------------------------
     help([[
     Relion version 5.0.1 built on top of GPU build tools:
-    RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on) is 
-    a stand-alone computer program that employs an empirical Bayesian approach to refinement of
-    (multiple) 3D reconstructions or 2D class averages in electron cryo-microscopy.
+    RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on) is a stand-alone computer program
+    that employs an empirical Bayesian approach to refinement of (multiple) 3D reconstructions or 2D class averages in electron cryo-microscopy.
 
-    https://relion.readthedocs.io/en/release-5.0/index.html
+    https://relion.readthedocs.io/en/release-4.0/index.html
 
     ]])
     whatis("Name:         RELION")
@@ -264,10 +263,10 @@ Modulefiles can contain help messages. To access a modulefile's help:
     $> module help apps/relion/5.0.1/gpu/cuda-13.5
     ----------------- Module Specific Help for "apps/relion/5.0.1/gpu/cuda-13.5" -----------------
     Relion version 5.0.1 built on top of GPU build tools:
-    RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on) is a stand-alone 
-    computer program that employs an empirical Bayesian approach to refinement of 
-    (multiple) 3D reconstructions or 2D class averages in electron cryo-microscopy.
-    https://relion.readthedocs.io/en/release-5.0/index.html
+    RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on) is a stand-alone computer program
+    that employs an empirical Bayesian approach to refinement of (multiple) 3D reconstructions or 2D class averages in electron cryo-microscopy.
+
+    https://relion.readthedocs.io/en/release-4.0/index.html
     ```
 
 ## Loading modules
