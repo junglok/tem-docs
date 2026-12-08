@@ -10,3 +10,35 @@ body {
 .md-main__inner.md-grid {
   max-width: 1920px !important;
 }
+
+/* FAQ — category headings and each question as a separated band (docs/faqs/faq.md: .faq-cat, .faq-q) */
+.md-typeset h2.faq-cat {
+  margin-top: 2.4em;
+  padding-bottom: .3em;
+  border-bottom: 2px solid var(--md-primary-fg-color);
+}
+
+.md-typeset h3.faq-q {
+  position: relative;
+  margin: 2.2em 0 .9em;
+  padding: .5em .8em .5em 2.4em;
+  border-left: 4px solid var(--md-primary-fg-color);
+  border-radius: 0 .3em .3em 0;
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset h3.faq-q::before {
+  content: "Q";
+  position: absolute;
+  left: .8em;
+  top: .5em;
+  font-weight: 800;
+  color: var(--md-primary-fg-color);
+}
+
+/* the "In short" line right under each question */
+.md-typeset h3.faq-q + p {
+  padding: .1em .8em;
+  border-left: 2px solid var(--md-default-fg-color--lighter);
+}
+

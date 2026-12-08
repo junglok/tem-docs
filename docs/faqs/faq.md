@@ -17,11 +17,9 @@ If nothing here helps, open a ticket on the __[GSDC DigitalHub Portal](https://p
 | CryoSPARC job stops with __no heartbeat received__ | [CryoSPARC job: no heartbeat received](#cryosparc-no-heartbeat) |
 | CryoSPARC particle job fails while caching particles | [CryoSPARC job fails with SSD caching](#cryosparc-ssd-caching) |
 
----
+## Accounts, password and OTP { .faq-cat }
 
-## Accounts, password and OTP
-
-### I can't log in after several failed attempts { #releasing-the-account-lock }
+### I can't log in after several failed attempts { #releasing-the-account-lock .faq-q }
 
 **In short:** wait 10 minutes and try again with the correct password and a fresh OTP code. If the connection is refused before you even get a password prompt, ask for your address to be unblocked.
 
@@ -35,7 +33,7 @@ Two separate protections apply on the login and data transfer nodes:
 If you still cannot log in after 10 minutes, or your address is blocked, open a ticket on the __[GSDC DigitalHub Portal](https://portal.gsdc.kr)__ (__Technical Support__ → __Contact Support__).
 Include your **UserID**, the **login node** you tried, and your **public IP address**.
 
-### My OTP code doesn't work, or I lost my phone { #otp-not-working }
+### My OTP code doesn't work, or I lost my phone { #otp-not-working .faq-q }
 
 **In short:** reset the OTP on the portal and register it again.
 
@@ -43,7 +41,7 @@ Include your **UserID**, the **login node** you tried, and your **public IP addr
 * **Codes are rejected although the app shows them** — check that the phone's clock is set automatically (network time). OTP codes are time-based, so a clock that is off by more than about a minute produces wrong codes.
 * **Each code works only once.** If you are asked for OTP twice in a row (for example when changing a password), wait for the next code.
 
-### My password has expired { #password-expired }
+### My password has expired { #password-expired .faq-q }
 
 **In short:** log in as usual; you will be asked for the current password and a **new** OTP code, then the new password twice.
 
@@ -62,7 +60,7 @@ Retype new password: <new password>
     The OTP is asked for twice, and each code can be used only once. Before answering the second `Second Factor` prompt,
     wait until your authenticator app shows a new code.
 
-### My terminal is locked { #terminal-locked }
+### My terminal is locked { #terminal-locked .faq-q }
 
 **In short:** type your login password at the `Password:` prompt.
 
@@ -80,11 +78,9 @@ The programs in the session keep running while it is locked. See [Utilities — 
 
 <!-- TODO(el9): confirm whether OTP accounts must also enter the OTP code here (automation-9 PLAN M5-11). -->
 
----
+## Software modules { .faq-cat }
 
-## Software modules
-
-### `module avail` can't find a module { #module-avail-missing }
+### `module avail` can't find a module { #module-avail-missing .faq-q }
 
 **In short:** your personal Lmod cache is probably out of date — delete it.
 
@@ -103,11 +99,9 @@ The programs in the session keep running while it is locked. See [Utilities — 
 
 If the module is still missing, it may not be installed on the el9 cluster yet — check [Data Analysis Tools](../service/tools.md).
 
----
+## Batch jobs (PBS) { .faq-cat }
 
-## Batch jobs (PBS)
-
-### My job was killed for exceeding its memory limit { #job-killed-for-exceeding-its-memory-limit }
+### My job was killed for exceeding its memory limit { #job-killed-for-exceeding-its-memory-limit .faq-q }
 
 **In short:** every job is limited to the memory it requests (`mem=`). Reaching that limit ends the job immediately, so request what the job really uses plus 10–20%.
 
@@ -146,11 +140,9 @@ This is one of the most common causes of failed jobs, so check it first when a j
 
 The memory a job needs depends on your data and settings, so the operations team cannot set it for you. If you are unsure, open a ticket with the job ID.
 
----
+## CryoSPARC { .faq-cat }
 
-## CryoSPARC
-
-### Moving a CryoSPARC instance from al9 to el9 { #moving-a-cryosparc-instance-from-the-al9-cluster-to-the-new-el9-cluster }
+### Moving a CryoSPARC instance from al9 to el9 { #moving-a-cryosparc-instance-from-the-al9-cluster-to-the-new-el9-cluster .faq-q }
 
 <!-- TODO(el9): confirm the migration policy with the operations team before publishing: who runs it (admin automation or the group), whether the instance must first be upgraded to the el9 target version (5.0.7), and whether the worker needs reinstalling for the Blackwell GPUs. The steps below are a draft. -->
 
@@ -197,7 +189,7 @@ The master, however, runs on one login node and sends jobs to that cluster's bat
     Instances whose `TEM-FARM` lane still uses the SL7-era Torque syntax (`#PBS -l nodes=...`) must first be migrated as described in the
     [al9 guide](https://tem-docs.readthedocs.io/en/al9/faqs/faq/#migrating-cryosparcs-tem-farm-lane-from-old-sl7-to-new-al9-based-cluster).
 
-### CryoSPARC does not start { #cryosparc-does-not-start }
+### CryoSPARC does not start { #cryosparc-does-not-start .faq-q }
 
 **In short:** stop CryoSPARC, make sure no old process or socket file is left, then start it again — on the login server named in `config.sh`.
 
@@ -233,7 +225,7 @@ The master, however, runs on one login node and sends jobs to that cluster's bat
     `cryosparcm` only runs on the login server named in `CRYOSPARC_MASTER_HOSTNAME` (check it with `cryosparcm env | grep MASTER_HOSTNAME`).
     Log in to that server, or follow [Moving a CryoSPARC instance from al9 to el9](#moving-a-cryosparc-instance-from-the-al9-cluster-to-the-new-el9-cluster).
 
-### CryoSPARC job fails to launch { #cryosparc-failed-to-launch }
+### CryoSPARC job fails to launch { #cryosparc-failed-to-launch .faq-q }
 
 **In short:** set __`Number of GPUs to parallelize`__ to **1**.
 
@@ -246,7 +238,7 @@ Set the option under `Compute Settings` in the job builder:
 
 <!-- TODO(el9): verify on tem-vm that a 2-GPU CryoSPARC job on a MIG node fails or uses one instance, and adjust the wording. -->
 
-### CryoSPARC job: no heartbeat received { #cryosparc-no-heartbeat }
+### CryoSPARC job: no heartbeat received { #cryosparc-no-heartbeat .faq-q }
 
 **In short:** the job almost always ran out of memory — raise its memory request.
 
@@ -259,7 +251,7 @@ Confirm the cause and choose a new request as in [My job was killed for exceedin
 !!! note
     A too-low limit on open files used to cause the same error. On the el9 cluster jobs may open up to 1,048,576 files, so this is no longer a likely cause.
 
-### CryoSPARC job fails with SSD caching { #cryosparc-ssd-caching }
+### CryoSPARC job fails with SSD caching { #cryosparc-ssd-caching .faq-q }
 
 **In short:** turn off __`Cache particle images on SSD`__ — the compute nodes have no SSD cache.
 
@@ -272,7 +264,7 @@ $> cryosparcm cli "set_project_param_default('P1', 'compute_use_ssd', False)"
 
 Replace `P1` with your project ID.
 
-### Resetting a CryoSPARC user's password { #cryosparc-reset-password }
+### Resetting a CryoSPARC user's password { #cryosparc-reset-password .faq-q }
 
 The group's representative user (e.g., PI) can reset the password of a non-administrator CryoSPARC user.
 Log in to the login server where the instance runs with the representative account and run:
@@ -281,7 +273,7 @@ Log in to the login server where the instance runs with the representative accou
 $> cryosparcm resetpassword --email <email address> --password <new password>
 ```
 
-### Upgrading (or downgrading) CryoSPARC { #cryosparc-upgrade }
+### Upgrading (or downgrading) CryoSPARC { #cryosparc-upgrade .faq-q }
 
 **In short:** stop jobs → back up the database → update the master → reinstall the worker → start. The worker must be reinstalled by hand because our instances use a cluster installation.
 
