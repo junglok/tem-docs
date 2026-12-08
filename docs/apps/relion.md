@@ -1,46 +1,29 @@
 # Relion
 
-<!-- TODO(el9): the `module keyword relion` and `module list` outputs below were adapted by hand from `module avail` (tem-login01-el9, 2026-12-08) — replace with real output. -->
+<!-- TODO(el9): `module avail apps/relion` below is real output (tem-login01-el9, 2026-12-08). The `module list` / `which relion` outputs in step 2–3 were adapted by hand — replace with real output. -->
 
 RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stand-alone program that uses an empirical Bayesian approach to refine 3D reconstructions or 2D class averages in electron cryo-microscopy (cryo-EM).
 
 ## Executing relion
 
-1. Find out relion applications module path by `module keyword` command
+1. Find out relion applications module path by `module avail` command
 
     ``` bash
-    $> module keyword relion
-    ------------------------------------------------------------------------------------------------------------
-    The following modules match your search criteria: "relion"
-    ------------------------------------------------------------------------------------------------------------
+    $> module avail apps/relion
 
-    apps/relion/4.0.1/cpu: apps/relion/4.0.1/cpu/gcc-11.5.0, apps/relion/4.0.1/cpu/intel-compiler-2026.2.0
-        RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
+    -------------------------------------- /tem/el9/system/lmod/9.4.5/modulefiles/applications ---------------------------------------
+       apps/relion/4.0.1/cpu/gcc-11.5.0                     apps/relion/5.0.1/cpu/gcc-11.5.0
+       apps/relion/4.0.1/cpu/intel-compiler-2026.2.0 (D)    apps/relion/5.0.1/cpu/intel-compiler-2026.2.0 (D)
+       apps/relion/4.0.1/gpu/cuda-12.8                      apps/relion/5.0.1/gpu/cuda-12.8
+       apps/relion/4.0.1/gpu/cuda-13.5               (D)    apps/relion/5.0.1/gpu/cuda-13.5               (D)
 
-    apps/relion/4.0.1/gpu: apps/relion/4.0.1/gpu/cuda-12.8, apps/relion/4.0.1/gpu/cuda-13.5
-        RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
-
-    apps/relion/5.0.1/cpu: apps/relion/5.0.1/cpu/gcc-11.5.0, apps/relion/5.0.1/cpu/intel-compiler-2026.2.0
-        RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
-
-    apps/relion/5.0.1/gpu: apps/relion/5.0.1/gpu/cuda-12.8, apps/relion/5.0.1/gpu/cuda-13.5
-        RELION (for REgularised LIkelihood OptimisatioN, pronounce rely-on)
-
-    ------------------------------------------------------------------------------------------------------------
-    To learn more about a package execute:
-    $ module spider Foo
-    
-    where "Foo" is the name of a module.
-
-    To find detailed information about a particular package you
-    must specify the version if there is more than one version:
-    
-    $ module spider Foo/11.1
-    ------------------------------------------------------------------------------------------------------------
+      Where:
+       D:  Default Module
     ```
 
     This shows relion-related module paths (e.g., apps/relion/5.0.1/cpu/intel-compiler-2026.2.0, a module for Relion 5.0.1 built with the Intel compiler),
     with different Relion versions and variants depending on the underlying architecture (x86 or CUDA).
+    `(D)` marks the default that `module load apps/relion/5.0.1/gpu` (without the last part) would pick.
 
 2. Load the environment module of relion which you want to use.
 
