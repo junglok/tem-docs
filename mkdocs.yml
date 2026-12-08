@@ -86,7 +86,7 @@ nav:
     - Globus Online: transfer/globus.md
   - GSDC TEM Cluster:
     - Servers and storages: service/resources.md
-    - Cluster Managment Softwares: service/softwares.md
+    - Cluster Management Softwares: service/softwares.md
     - Environment Modules: service/modules.md
     - Data Analysis Tools: service/tools.md
     - Conda: service/conda.md

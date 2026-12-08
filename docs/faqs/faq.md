@@ -1032,7 +1032,7 @@
         and refresh until you see the cryoSPARC web interface.
         ```
 
-#### **Initializaing the password of non-administrator user?**
+#### **Initializing the password of non-administrator user?**
 
 ??? note "How to reset the password of non-administrator user?"
 
