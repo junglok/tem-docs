@@ -6,7 +6,7 @@ specific resources allocated by the scheduler when available. Scripts can also b
 
 ## **Basics of a Job Script**
 
-<!-- TODO(el9): confirm /tem/el9/samples/hello_c.c exists on tem-vm (the MPI example compiles it). -->
+<!-- TODO(el9): /tem/el9/samples does NOT exist on tem-vm (ls, 2026-12-08) — create /tem/el9/samples/hello_c.c or change the MPI example below. -->
 Sample basic PBS scripts are shown below:
 
 !!! example "PBS Job Scripts"
@@ -125,7 +125,7 @@ Resources (compute node configuration, job duration) are requested through a com
 For example:
 ```pre
 #PBS -l walltime=00:05:00
-#PBS -l select=1:ncpus=32:mpiprocs=4:ngpus=4:mem=256GB
+#PBS -l select=1:ncpus=16:mpiprocs=2:ngpus=2:mem=128GB
 ```
 specifies job `walltime` and compute node (chunk) selection. See more details below.
 
@@ -160,27 +160,27 @@ Together, these specify a *resource chunk*. Homogeneous resource chunks are the 
 *heterogeneous* selection statements can be built from multiple chunks separated by a **+** (examples below).
 
 A chunk can never be larger than a single node. See [Batch Queues](queue.md) for the cores, memory and GPUs each node can provide —
-for example, a `cpuQ` node accepts at most `ncpus=28` and `mem=187GB`.
+for example, a `cpuQ` node accepts at most `ncpus=40` and `mem=353GB`, and a `gpuQ` node at most `ncpus=28`, `mem=353GB` and `ngpus=2`.
 
 ##### Examples
-*  4 28-core nodes (`cpuQ`), each running 28 MPI ranks (4 `x` 28 = 112 MPI ranks total).
+*  4 40-core nodes (`cpuQ`), each running 40 MPI ranks (4 `x` 40 = 160 MPI ranks total).
    ```pre
-   select=4:ncpus=28:mpiprocs=28
+   select=4:ncpus=40:mpiprocs=40
    ```
 
-*  4 28-core nodes (`cpuQ`), each running 7 MPI ranks with 4 OpenMP threads per rank (4 `x` 7 = 28 MPI ranks total, each with 4 threads = 112 total CPU cores).
+*  4 40-core nodes (`cpuQ`), each running 10 MPI ranks with 4 OpenMP threads per rank (4 `x` 10 = 40 MPI ranks total, each with 4 threads = 160 total CPU cores).
    ```pre
-   select=4:ncpus=28:mpiprocs=7:ompthreads=4
+   select=4:ncpus=40:mpiprocs=10:ompthreads=4
    ```
 
-*  2 32-core GPU nodes (`gpuQ`), each running 4 MPI ranks, 4 GPUs, and 375 GB memory (8 GPUs total, with 8 MPI ranks). Only `tem-gpu05`, `tem-gpu11` and `tem-gpu12` have 4 GPUs per node.
+*  2 28-core GPU nodes (`gpuQ`), each running 2 MPI ranks, 2 GPUs, and 300 GB memory (4 GPUs total, with 4 MPI ranks). Only the MIG nodes `tem-gpu[05-12]-el9` have 2 GPUs (two 48GB MIG instances) per node.
    ```pre
-   select=2:ncpus=32:mpiprocs=4:ngpus=4:mem=375GB
+   select=2:ncpus=28:mpiprocs=2:ngpus=2:mem=300GB
    ```
 
-*  A heterogeneous selection (`cpuQ`), 2 28-core nodes each with 28 MPI ranks, and 2 28-core nodes each with 4 MPI ranks and 7 OpenMP threads
+*  A heterogeneous selection (`cpuQ`), 2 40-core nodes each with 40 MPI ranks, and 2 40-core nodes each with 4 MPI ranks and 10 OpenMP threads
    ```pre
-   select=2:ncpus=28:mpiprocs=28+2:ncpus=28:mpiprocs=4:ompthreads=7
+   select=2:ncpus=40:mpiprocs=40+2:ncpus=40:mpiprocs=4:ompthreads=10
    ```
 
 #### `walltime` statements

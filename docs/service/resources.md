@@ -32,10 +32,10 @@ Overall architecture of GSDC TEM Computing and Storage Resources (including Data
 
 | Server Name                           | Specification                                                 | Remarks          |
 | ------------------------------------- | ------------------------------------------------------------- | ---------------- |
-| tem-cpu[01-12]-el9                    | AMD x86_64, 40 vCPUs per node (virtual machine)               | 12 nodes         |
-| tem-gpu[01-12]-el9                    | :material-check: NVIDIA RTX PRO 6000 Blackwell 96GB, one card per node<br>:material-check: MIG-partitioned into two 48GB GPU instances on most nodes | 12 nodes<br>12 physical GPUs |
+| tem-cpu[01-12]-el9                    | AMD x86_64 (virtual machine), 40 cores and up to 353GB memory per node (`mem=`) | 480 Cores total<br>12 nodes  |
+| tem-gpu[01-12]-el9                    | :material-check: AMD x86_64 (virtual machine), 28 cores and up to 353GB memory per node (`mem=`)<br>:material-check: NVIDIA RTX PRO 6000 Blackwell 96GB, one card per node, MIG-partitioned into two 48GB GPU instances on most nodes | 336 Cores total<br>20 GPUs total (12 physical cards)<br>12 nodes |
 
-<!-- TODO(el9): fill in per-node cores/memory as PBS reports them (pbsnodes -av: resources_available.ncpus/mem/ngpus) and the totals. -->
+<!-- Per-node values: cluster.monitor --once on tem-login01-el9, 2026-12-08 (from PBS resources_available). -->
 
 All compute nodes are virtual machines. Per-node cores, memory and the number of schedulable GPUs are listed in [Batch Queues](../batch/queue.md).
 

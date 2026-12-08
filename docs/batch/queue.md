@@ -9,7 +9,7 @@ Within each queue, submitted jobs run on a first-come-first-served basis, though
 Multiple jobs requiring CPU and/or GPU resources can run concurrently if enough resources are available in the queue.
 
 The cores, memory and GPUs listed below are the most a single chunk (`-l select=...`) can request on each node.
-A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or `mem=384GB`) is never placed and stays queued.
+A chunk asking for more than any node in the queue provides (e.g., `ncpus=48` or `mem=384GB`) is never placed and stays queued.
 
 ## **Batch Queues**
 
@@ -24,11 +24,9 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or
     **QueueName** : cpuQ
 
     **Assigned Computing Resources**
-    > * tem-cpu[01-12]-el9 : AMD x86_64 (virtual machine), 40 vCPUs per node
+    > * tem-cpu[01-12]-el9 : AMD x86_64 (virtual machine), 40 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`)
 
-    **Remarks** : 12 nodes
-
-    <!-- TODO(el9): fill in ncpus/mem per node from pbsnodes -av. (Queue name confirmed: qstat -Q on tem-login01-el9, 2026-12-08.) -->
+    **Remarks** : Total 480 CPU cores (12 nodes)
 
 ---
 
@@ -41,12 +39,12 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=64` or
     **QueueName** : gpuQ
 
     **Assigned Computing Resources**
-    > * tem-gpu[01-04]-el9 : one NVIDIA RTX PRO 6000 Blackwell 96GB per node, MIG disabled — 1 GPU per node (`ngpus=1`, 96GB)
-    > * tem-gpu[05-12]-el9 : one NVIDIA RTX PRO 6000 Blackwell 96GB per node, MIG-partitioned into two `2g.48gb` instances — 2 GPUs per node (`ngpus=2`, 48GB each)
+    > * tem-gpu[01-04]-el9 : AMD x86_64 (virtual machine), 28 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`), one NVIDIA RTX PRO 6000 Blackwell 96GB, MIG disabled — 1 GPU per node (`ngpus=1`, 96GB)
+    > * tem-gpu[05-12]-el9 : AMD x86_64 (virtual machine), 28 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`), one NVIDIA RTX PRO 6000 Blackwell 96GB split into two `2g.48gb` MIG instances — 2 GPUs per node (`ngpus=2`, 48GB each)
 
-    **Remarks** : 12 nodes, 12 physical GPUs — 20 schedulable GPUs (4 × 96GB + 16 × 48GB MIG instances)
+    **Remarks** : Total 336 CPU cores, 20 schedulable GPUs on 12 physical cards (4 × 96GB + 16 × 48GB MIG instances), 12 nodes
 
-    <!-- TODO(el9): fill in ncpus/mem per node from pbsnodes -av. (Queue name confirmed: qstat -Q, 2026-12-08.) tem-gpu01–04 are on hold with MIG off (PLAN M5-14); update this when they are partitioned too. -->
+    <!-- Values: qstat -Q and cluster.monitor --once on tem-login01-el9, 2026-12-08. TODO(el9): tem-gpu01–04 are on hold with MIG off (automation-9 PLAN M5-14) — update this when they are partitioned too. -->
 
 ---
 

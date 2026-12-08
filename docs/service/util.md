@@ -150,7 +150,35 @@ When the node and job tables do not fit the terminal height (and it is at least 
 
 In the interactive view, newly started jobs and nodes whose state changed are highlighted for one refresh, and the title bar counts the jobs that finished.
 
-<!-- TODO(el9): add a real example (cluster.monitor --once --no-color --width 140 on tem-login01-el9). The al9 example was removed — it showed the old P40/A100 nodes. -->
+A snapshot taken with `--once` on a 140-column terminal (no jobs running; at that moment `tem-gpu[01-04]-el9` were down, so their GPU readings were old):
+
+<!-- Real output: tem-login01-el9, 2026-12-08 12:30. -->
+
+```bash
+$> cluster.monitor --once --no-color --width 140
+── GSDC TEM 클러스터 모니터    2026-12-08 12:30:07   보기: 표 (자동) ───────────────────────────────────────────────────────────────────────
+  포화도 노드별 코어               │ [CPU]      0 /    816 cores  (  0.0 %)  ········································
+  GPU[12대] ············ 가동 0/12 │ [GPU]      0 /     20 ea     (  0.0 %)  ········································
+  CPU[12대] ············ 가동 0/12 │ [MEM]      0 /   8468 GiB    (  0.0 %)  ········································
+── 클러스터 노드 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+NODE          QUEUE STAT GPU   GPU MEM/MODEL  CPU       MEM GiB T/U/F   │ NODE          QUEUE STAT CPU              MEM GiB T/U/F  TREND
+─────────────────────────────────────────────────────────────────────── │ ──────────────────────────────────────────────────────────────────
+tem-gpu01-el9 gpuQ  down 1/0/1 0.0G (70863s!… 28/0/28    353/   0/ 353  │ tem-cpu01-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu02-el9 gpuQ  down 1/0/1 0.0G (70871s!… 28/0/28    353/   0/ 353  │ tem-cpu02-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu03-el9 gpuQ  down 1/0/1 0.0G (70858s!… 28/0/28    353/   0/ 353  │ tem-cpu03-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu04-el9 gpuQ  down 1/0/1 0.0G (70887s!… 28/0/28    353/   0/ 353  │ tem-cpu04-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu05-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu05-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu06-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu06-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu07-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu07-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu08-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu08-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu09-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu09-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu10-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu10-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu11-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu11-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+tem-gpu12-el9 gpuQ  free 2/0/2 0.2G RTX PRO … 28/0/28    353/   0/ 353  │ tem-cpu12-el9 cpuQ  free 40/0/40   ······  353/   0/ 353 ········▁
+── 실행 중 0건 / 대기·기타 0건 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  실행 중인 job이 없다.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+```
 
 ### **Interactive keys**
 
@@ -202,7 +230,7 @@ $> cluster.monitor --gpu-detail
     - `down` : the node is unavailable
 * **GPU** : total / in use / free GPU count, with a bar. On MIG nodes each 48GB MIG instance counts as one GPU
 * **GPU MODEL/MEM** : the card model as reported by the driver, and GPU memory currently in use.
-  `(12s)` is how old the reading is
+  `(12s)` is how old the reading is; a `!` after it (e.g. `(70863s!`) means the reading is too old to trust
 * **CPU** : total / in use / free cores
 * **MEM GiB T/U/F** : total / used / free host memory
 * **TREND(코어)** : recent core-usage history for that node

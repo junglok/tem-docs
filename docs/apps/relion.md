@@ -60,20 +60,20 @@ All Relion job templates (also known as standard submission scripts) for PBSPro 
 
 **/tem/el9/templates/relion**
 
-<!-- TODO(el9): /tem/el9/templates/relion is not deployed by automation-9 — create it (RELION 5.0.1 / 4.0.1, CUDA 12.8 / 13.5) or drop this section. -->
+<!-- File list: ls /tem/el9/templates/relion on tem-login01-el9, 2026-12-08. TODO(el9): the `cat` example below still shows the al9 template body — replace it with `cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda13.bash`. -->
 
 ``` bash
 $> cd /tem/el9/templates/relion
 $> tree .
 .
 ├── relion-4.0.1-cpu.bash
-├── relion-4.0.1-gpu-cuda11.bash
 ├── relion-4.0.1-gpu-cuda12.bash
+├── relion-4.0.1-gpu-cuda13.bash
 ├── relion-4.0.1-intel.bash
-├── relion-5.0.0-cpu.bash
-├── relion-5.0.0-gpu-cuda11.bash
-├── relion-5.0.0-gpu-cuda12.bash
-└── relion-5.0.0-intel.bash
+├── relion-5.0.1-cpu.bash
+├── relion-5.0.1-gpu-cuda12.bash
+├── relion-5.0.1-gpu-cuda13.bash
+└── relion-5.0.1-intel.bash
 ```
 
 ## Relion pre-defined strings
@@ -83,7 +83,7 @@ Each string is replaced with values provided by the user (or set automatically b
 
 
 ``` bash
-$> cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda12.bash
+$> cat /tem/el9/templates/relion/relion-4.0.1-gpu-cuda13.bash
 #!/bin/bash
 
 ### Inherit all current environment variables
