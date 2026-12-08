@@ -60,8 +60,10 @@
 
     ```bash
     openmpi/5.0.3/gcc-11.5.0
-    openmpi/5.0.3/intel-compiler-2026.2.0
+    openmpi/5.0.3/intel-compiler-2026.2.0    (default)
     ```
+
+    `module load openmpi` without the full name loads the **Intel** build. For GNU-compiled programs, load `openmpi/5.0.3/gcc-11.5.0` explicitly.
 
 ## Virtual Environments
 * Name : Miniconda
