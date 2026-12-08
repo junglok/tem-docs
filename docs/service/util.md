@@ -276,9 +276,9 @@ On the login nodes (`tem-login01-el9`, `tem-login02-el9`) and the data transfer 
 A tmux session **locks itself after 30 minutes without input**, to protect a terminal you left unattended.
 You can also lock it at any time with **`Ctrl-b`** then **`X`** (capital X).
 
-To unlock, type your **login password** at the prompt. 
+To unlock, enter the same two factors as for an SSH login: your **password**, then the **6-digit OTP code** from your authenticator app.
 
-<!-- TODO(el9): confirm the vlock prompt on tem-vm for OTP accounts — password only, or password + OTP (automation-9 PLAN M5-11 "남음"). -->
+<!-- Confirmed on tem-vm (user report, 2026-12-08): vlock asks for password + OTP. -->
 
 !!! info
     The lock protects an unattended screen; it does not stop the programs running in the session. They keep running while the session is locked.

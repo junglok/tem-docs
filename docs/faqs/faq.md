@@ -59,7 +59,7 @@ Include your **UserID**, the **login node** you tried, and your **public IP addr
 
 ### My terminal is locked { #terminal-locked .faq-q }
 
-**In short:** type your login password at the `Password:` prompt.
+**In short:** unlock it with your **password and OTP code**, the same two factors as for an SSH login.
 
 On the login and data transfer nodes your SSH session runs inside tmux, which locks the session after **30 minutes** without input
 (or immediately with `Ctrl-b` then `X`). A locked session looks like this:
@@ -71,9 +71,11 @@ The pts/1 is now locked by [UserID].
 Password: 
 ```
 
+Enter your password, then the current 6-digit OTP code from your authenticator app. If the code is rejected, wait for the next one — each code can be used only once.
+
 The programs in the session keep running while it is locked. See [Utilities — TMUX](../service/util.md#session-lock) for details, including how to turn the automatic tmux session off.
 
-<!-- TODO(el9): confirm whether OTP accounts must also enter the OTP code here (automation-9 PLAN M5-11). -->
+<!-- Confirmed on tem-vm (user report, 2026-12-08): vlock asks for password + OTP. -->
 
 ## Software modules { .faq-cat }
 
