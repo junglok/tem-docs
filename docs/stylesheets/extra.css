@@ -42,3 +42,13 @@ body {
   border-left: 2px solid var(--md-default-fg-color--lighter);
 }
 
+
+/* Left navigation — tighter spacing between menu items (modern theme default: gap .2rem, padding .35rem) */
+.md-nav--primary .md-nav__list {
+  gap: .05rem;
+}
+
+.md-nav--primary .md-nav__link {
+  padding-top: .15rem;
+  padding-bottom: .15rem;
+}
