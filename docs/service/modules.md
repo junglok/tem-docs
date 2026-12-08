@@ -1,6 +1,6 @@
 # Environment Modules
 
-<!-- `module avail` and `module show` below are real tem-vm output (tem-login01-el9, 2026-12-08); `module overview` and `module help` were derived from them. `module list` after loading RELION is real output too. `module keyword cuda` is real output as well. TODO(el9): `module spider cuda` was adapted by hand — replace with real output. -->
+<!-- Examples on this page are real tem-vm output (tem-login01-el9, 2026-12-08): avail, keyword, spider, show, list after load. `module overview` and `module help` were derived from them. -->
 
 ## Overview
 
@@ -207,22 +207,24 @@ This includes easily adding or removing directories from the PATH environment va
 
     ```bash
     $> module spider cuda
-    ------------------------------------------------------------------
-    cuda:
-    ------------------------------------------------------------------
+
+    -------------------------------------------------------------------------------------------------------------------------------
+      cuda:
+    -------------------------------------------------------------------------------------------------------------------------------
         Description:
-        NVIDIA CUDA
-        Versions:
+          NVIDIA CUDA
+
+         Versions:
             cuda/12.8
             cuda/13.5
-    ------------------------------------------------------------------
-    For detailed information about a specific "cuda" package 
-    (including how to load the modules) use the module's full name.
-    Note that names that have a trailing (E) are extensions provided 
-    by other modules.
-    For example:
-        $ module spider cuda/13.5
-    ------------------------------------------------------------------
+
+    -------------------------------------------------------------------------------------------------------------------------------
+      For detailed information about a specific "cuda" package (including how to load the modules) use the module's full name.
+      Note that names that have a trailing (E) are extensions provided by other modules.
+      For example:
+
+         $ module spider cuda/13.5
+    -------------------------------------------------------------------------------------------------------------------------------
     ```
 
 ## Showing the details of a module
