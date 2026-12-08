@@ -39,7 +39,7 @@ CryoSPARC is a backend and frontend software system providing data processing an
 along with a browser-based user interface and command-line tools. It's composed of three major components: cryosparc_master, cryosparc_database, and cryosparc_worker.
 
 * **cryosparc_master**
-> Master processes (webapps, command_core, databases, etc.) run together on one node (in our case, the tem-login01-el9.sdfarm.kr or tem-login02-el9.sdfarm.kr login node). These processes host HTML5-based web applications and spawn or submit jobs to a cluster scheduler (e.g., our PBS-based batch system).
+> Master processes (web app, API, database, scheduler, etc.) run together on one node (in our case, the tem-login01-el9.sdfarm.kr or tem-login02-el9.sdfarm.kr login node). These processes host HTML5-based web applications and spawn or submit jobs to a cluster scheduler (e.g., our PBS-based batch system).
 
 * **cryosparc_worker**
 > Worker processes can be spawned on any available worker node to perform the data processing and image analysis tasks pre-defined within CryoSPARC.
@@ -85,51 +85,43 @@ export PATH='/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/bin':$PATH
 
 ### 2. (User) Verifying installation
 
-Master processes (webapp, command_core, database, etc.) start automatically during configuration automation. Users should verify that these master processes are working correctly on **tem-login01-el9.sdfarm.kr** or **tem-login02-el9.sdfarm.kr** as guided below.
+Master processes (web app, API, database, scheduler, etc.) start automatically during configuration automation. Users should verify that these master processes are working correctly on **tem-login01-el9.sdfarm.kr** or **tem-login02-el9.sdfarm.kr** as guided below.
 
 #### **2.1. Checking environment variables for CryoSPARC instance**
 
 Log in to **tem-login01-el9.sdfarm.kr** or **tem-login02-el9.sdfarm.kr** via SSH to check the status of the deployed CryoSPARC instance.
 Run the `cryosparcm env` command on the node (tem-login01-el9.sdfarm.kr or tem-login02-el9.sdfarm.kr) where the CryoSPARC instance runs.
 
+<!-- Real v5 output (tem-login01-el9, 2026-12-08); license ID, install path and port replaced, and the PATH / LD_LIBRARY_PATH entries that come from the user's own loaded modules shortened to "...". -->
+
 ```bash
 $> cryosparcm env
-export "CRYOSPARC_HTTP_PORT=39xxx"
-export "CRYOSPARC_MASTER_HOSTNAME=tem-login0x-el9.gsdc.internal"
-export "CRYOSPARC_CLICK_WRAP=true"
-export "CRYOSPARC_COMMAND_VIS_PORT=39xxx"
-export "CRYOSPARC_CONDA_ENV=cryosparc_master_env"
-export "CRYOSPARC_FORCE_USER=false"
-export "CRYOSPARC_INSECURE=true"
-export "CRYOSPARC_DEVELOP=false"
-export "CRYOSPARC_DB_PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_database"
-export "CRYOSPARC_HTTP_RTP_PORT=39xxx"
-export "CRYOSPARC_LICENSE_ID=<license_key>"
-export "CRYOSPARC_HOSTNAME_CHECK=tem-login0x-el9.gsdc.internal"
-export "CRYOSPARC_MONGO_PORT=39xxx"
-export "CRYOSPARC_MONGO_CACHE_GB=4"
-export "CRYOSPARC_HEARTBEAT_SECONDS=60"
-export "CRYOSPARC_ROOT_DIR=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master"
-export "CRYOSPARC_HTTP_RTP_LEGACY_PORT=39xxx"
-export "CRYOSPARC_COMMAND_CORE_PORT=39xxx"
-export "CRYOSPARC_BASE_PORT=39000"
-export "CRYOSPARC_PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/external/mongodb/bin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/bin"
-export "CRYOSPARC_LIVE_ENABLED=true"
-export "CRYOSPARC_COMMAND_RTP_PORT=39xxx"
-export "CRYOSPARC_SUPERVISOR_SOCK_FILE=/tmp/cryosparc-supervisor-627a9991e2f2f069094732dfd78d1696.sock"
-export "CRYOSPARC_LD_LIBRARY_PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/cryosparc_compute/blobio"
-export "CRYOSPARC_FORCE_HOSTNAME=false"
-export "PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/external/mongodb/bin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/bin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/anaconda/envs/cryosparc_master_env/bin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/anaconda/condabin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/bin:/tem/home/<userid>/bin"
-export "LD_LIBRARY_PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/cryosparc_compute/blobio:"
-export "LD_PRELOAD="
-export "PYTHONPATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master"
-export "PYTHONNOUSERSITE=true"
-export "CONDA_SHLVL=1"
-export "CONDA_PROMPT_MODIFIER=(cryosparc_master_env)"
-export "CONDA_EXE=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/anaconda/bin/conda"
-export "CONDA_PREFIX=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/anaconda/envs/cryosparc_master_env"
-export "CONDA_PYTHON_EXE=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/anaconda/bin/python"
-export "CONDA_DEFAULT_ENV=cryosparc_master_env"
+export CONDA_DEFAULT_ENV=''
+export CONDA_EXE=/tem/el9/system/miniconda3-py312_26.9.4-0/bin/conda
+export CONDA_PREFIX=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/.pixi/envs/master
+export CONDA_PROMPT_MODIFIER=''
+export CONDA_PYTHON_EXE=/tem/el9/system/miniconda3-py312_26.9.4-0/bin/python
+export CONDA_SHLVL=0
+export CRYOSPARC_BASE_PORT=39000
+export CRYOSPARC_CLICK_WRAP=true
+export CRYOSPARC_CLUSTER_JOB_MONITOR_INTERVAL=10
+export CRYOSPARC_CLUSTER_JOB_MONITOR_MAX_RETRIES=1000000
+export CRYOSPARC_DB_CONNECTION_TIMEOUT_MS=20000
+export CRYOSPARC_DB_ENABLE_AUTH=true
+export CRYOSPARC_DB_PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_database
+export CRYOSPARC_DEVELOP=false
+export CRYOSPARC_FORCE_HOSTNAME=false
+export CRYOSPARC_FORCE_USER=false
+export CRYOSPARC_INSECURE=true
+export CRYOSPARC_LICENSE_ID=<license_key>
+export CRYOSPARC_LICENSE_SERVER_ADDR=https://get.cryosparc.com
+export CRYOSPARC_MASTER_HOSTNAME=tem-login01-el9.gsdc.internal
+export CRYOSPARC_PROJECT_DIR_PREFIX=CS-
+export CRYOSPARC_ROOT_DIR=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master
+export LD_LIBRARY_PATH=...
+export LD_PRELOAD=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/.pixi/envs/master/lib/libpython3.12.so
+export PATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/deps/external/mongodb/bin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/bin:/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master/.pixi/envs/master/bin:...
+export PYTHONPATH=/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master
 ```
 
 This shows the environment variables set for the CryoSPARC instance. 
@@ -146,35 +138,37 @@ This shows the environment variables set for the CryoSPARC instance.
 
 On the node (tem-login01-el9.sdfarm.kr or tem-login02-el9.sdfarm.kr) where the CryoSPARC instance runs, the `cryosparcm status` command produces output like this:
 
-<!-- TODO(el9): replace with real `cryosparcm status` / `cryosparcm env` output of a v5.0.7 instance on tem-vm (process list and variables differ from v4). -->
+Every process should be `RUNNING`. From CryoSPARC v5 the process list is different from v4: `command_core` and `command_rtp` are gone, and `api:N`, `cache` and `scheduler` appear instead.
+
+<!-- `cryosparcm status` below is real v5 output (tem-login01-el9, 2026-12-08); the license ID, install path and port were replaced. -->
 
 ``` bash
 $> cryosparcm status
-----------------------------------------------------------------------------
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 CryoSPARC System master node installed at
-/tem/scratch/<GroudID>/.cryosparc/cryosparc_master
-Current cryoSPARC version: v5.0.7
-----------------------------------------------------------------------------
+/tem/scratch/<GroupDir>/.cryosparc/cryosparc_master
+Current CryoSPARC version: v5.0.6
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 CryoSPARC process status:
 
-app                              RUNNING   pid 14307, uptime 0:00:09
-app_api                          RUNNING   pid 14317, uptime 0:00:08
-app_api_dev                      STOPPED   Not started
-app_legacy                       STOPPED   Not started
-app_legacy_dev                   STOPPED   Not started
-command_core                     RUNNING   pid 14153, uptime 0:00:40
-command_rtp                      RUNNING   pid 14247, uptime 0:00:26
-command_vis                      RUNNING   pid 14240, uptime 0:00:27
-database                         RUNNING   pid 14035, uptime 0:00:44
+api:0                            RUNNING   pid 458950, uptime 0:00:39
+api:1                            RUNNING   pid 458951, uptime 0:00:39
+api:2                            RUNNING   pid 458952, uptime 0:00:39
+app                              RUNNING   pid 458984, uptime 0:00:30
+app_api                          RUNNING   pid 458996, uptime 0:00:29
+cache                            RUNNING   pid 458933, uptime 0:00:48
+command_vis                      RUNNING   pid 458981, uptime 0:00:32
+database                         RUNNING   pid 458869, uptime 0:00:50
+scheduler                        RUNNING   pid 458973, uptime 0:00:34
 
-----------------------------------------------------------------------------
-License is valid
-----------------------------------------------------------------------------
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+✓ License is valid
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 global config variables:
 export CRYOSPARC_LICENSE_ID="<license_key>"
-export CRYOSPARC_MASTER_HOSTNAME="tem-login0x-el9.gsdc.internal"
+export CRYOSPARC_MASTER_HOSTNAME="tem-login01-el9.gsdc.internal"
 export CRYOSPARC_DB_PATH="/tem/scratch/<GroupDir>/.cryosparc/cryosparc_database"
 export CRYOSPARC_BASE_PORT=39xxx
 export CRYOSPARC_DB_CONNECTION_TIMEOUT_MS=20000
