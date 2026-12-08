@@ -243,11 +243,12 @@ TBD
 ???+ note "ModulePaths for PyTom"
 
     ```bash
-    apps/pytom/1.1/gpu/cuda-12.x
+    apps/pytom/1.1/gpu/cuda-12.8
     ```
 
-!!! warning "Not yet available on the el9 cluster"
-    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+???+ tip "Remarks on PyTom"
+
+    PyTom comes only in the CUDA 12.8 flavour (there is no 13.5 module).
 
 ## [**Relion**](../apps/relion.md)
 
