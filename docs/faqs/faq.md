@@ -7,7 +7,7 @@ If nothing here helps, open a ticket on the __[GSDC DigitalHub Portal](https://p
 |---|---|
 | Login fails after several attempts, or the connection is refused before the password prompt | [I can't log in after several failed attempts](#releasing-the-account-lock) |
 | Your OTP code is rejected, or you lost the phone with your authenticator app | [My OTP code doesn't work, or I lost my phone](#otp-not-working) |
-| `Password expired. Change your password now.` at login | [My password has expired](#password-expired) |
+| Your password has expired, or SSH login says `Password expired. Change your password now.` | [My password has expired](#password-expired) |
 | The terminal shows `... is now locked by [UserID]` | [My terminal is locked](#terminal-locked) |
 | `module avail` does not show a module you expect | [`module avail` can't find a module](#module-avail-missing) |
 | A job ended early; `job killed: mem ... exceeded limit` or `Exit_status = -27` | [My job was killed for exceeding its memory limit](#job-killed-for-exceeding-its-memory-limit) |
@@ -43,22 +43,19 @@ Include your **UserID**, the **login node** you tried, and your **public IP addr
 
 ### My password has expired { #password-expired .faq-q }
 
-**In short:** log in as usual; you will be asked for the current password and a **new** OTP code, then the new password twice.
+**In short:** renew it on the __[GSDC DigitalHub Portal](https://portal.gsdc.kr)__ — log in there and set a new password, then use the new password for SSH.
 
-```bash
-$> ssh -o Port=<port> <UserID>@tem-login01-el9.sdfarm.kr
-First Factor: <current password>
-Second Factor: <OTP>
-Password expired. Change your password now.
-First Factor (Current Password): <current password>
-Second Factor: <the NEXT OTP code>
-New password: <new password>
-Retype new password: <new password>
-```
+1. Open __[https://portal.gsdc.kr](https://portal.gsdc.kr)__ and log in with your **UserID**, your **current (expired) password** and the **6-digit OTP** code.
+2. The portal asks you to set a new password. Enter the new password twice and save it.
+   The password must be at least 9 characters and contain letters, numbers and special characters.
+3. Log in to the login nodes with the **new password** (`First Factor`) and an OTP code (`Second Factor`) as usual — see [SSH Login](../account/ssh.md).
 
-!!! warning "Wait for a new OTP code before the second prompt"
-    The OTP is asked for twice, and each code can be used only once. Before answering the second `Second Factor` prompt,
-    wait until your authenticator app shows a new code.
+!!! tip "Forgot the password as well?"
+    Use __비밀번호 및 OTP 초기화__ (reset password and OTP) under the login button on the portal, then set a new password and register OTP again
+    as in [OTP — Registering OTP](../account/otp.md#registering-otp).
+
+!!! note "Changing the password over SSH is not needed"
+    If an SSH login says `Password expired. Change your password now.`, press `Ctrl-C` and renew the password on the portal instead.
 
 ### My terminal is locked { #terminal-locked .faq-q }
 
