@@ -246,12 +246,23 @@ Now open your browser (Chrome/Firefox/Safari recommended) and go to [http://loca
 - `New SSH tunnel` : Set a forwarded port binding option and save the setting.
 - Give the name to the saved port forwarding settings, and start the tunnel connection.
 
-!!! note
-
-    Use **CRYOSPARC_BASE_PORT** for the 'Remote server' port field.   
-
-<!-- TODO(el9): retake this screenshot with tem-login0N-el9 names. -->
 ![mobaxterm-tunnel](../images/mobaxterm-tunnel-al9.jpg)
+
+!!! note "Values for the el9 cluster"
+
+    The screenshot above was taken on the al9 cluster, so its host names (`tem-[cs|ui]-al9.sdfarm`) differ from el9. Select **Local port forwarding** and fill in the fields as follows.
+    Use the login node your CryoSPARC instance runs on: `tem-login01-el9` or `tem-login02-el9`.
+
+    | Field | Value |
+    |-------|-------|
+    | **My computer with MobaXterm**: Forwarded port | `39500` (or another free port on your computer) |
+    | **SSH server**: host | `tem-login01-el9.sdfarm.kr` or `tem-login02-el9.sdfarm.kr` |
+    | **SSH server**: user | `<UserID>` |
+    | **SSH server**: port | `<ssh_port>` (given in your account approval notice) |
+    | **Remote server**: host | `tem-login01-el9.gsdc.internal` or `tem-login02-el9.gsdc.internal` |
+    | **Remote server**: port | your **CRYOSPARC_BASE_PORT** |
+
+    Note the two host names: the SSH server is the external login address (`*.sdfarm.kr`), while the remote server is the same node's internal name (`*.gsdc.internal`).
 
 Now open your browser (Chrome/Firefox/Safari recommended) and go to [http://localhost:39500](http://localhost:39500). You should see the CryoSPARC login page.
 
