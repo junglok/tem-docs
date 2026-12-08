@@ -1,6 +1,6 @@
 # Environment Modules
 
-<!-- `module avail` and `module show` below are real tem-vm output (tem-login01-el9, 2026-12-08); `module overview` and `module help` were derived from them. TODO(el9): keyword, spider and the `module list` after loading RELION were adapted by hand — replace with real output. -->
+<!-- `module avail` and `module show` below are real tem-vm output (tem-login01-el9, 2026-12-08); `module overview` and `module help` were derived from them. `module list` after loading RELION is real output too. TODO(el9): `module keyword nvidia` and `module spider cuda` were adapted by hand — replace with real output. -->
 
 ## Overview
 
@@ -25,7 +25,7 @@ This includes easily adding or removing directories from the PATH environment va
     ```bash
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
+      1) miniconda3/py312_26.9.4-0   2) gcc/11.5.0   3) cuda/13.5   4) openmpi/5.0.3/gcc-11.5.0   5) apps/relion/4.0.1/gpu/cuda-13.5
 
     ```
 
@@ -287,7 +287,7 @@ Modulefiles can contain help messages. To access a modulefile's help:
     $> module load apps/relion/4.0.1/gpu/cuda-13.5
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
+      1) miniconda3/py312_26.9.4-0   2) gcc/11.5.0   3) cuda/13.5   4) openmpi/5.0.3/gcc-11.5.0   5) apps/relion/4.0.1/gpu/cuda-13.5
     ```
 
 ## Unloading modules
@@ -305,7 +305,7 @@ Modulefiles can contain help messages. To access a modulefile's help:
     ```bash
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
+      1) miniconda3/py312_26.9.4-0   2) gcc/11.5.0   3) cuda/13.5   4) openmpi/5.0.3/gcc-11.5.0   5) apps/relion/4.0.1/gpu/cuda-13.5
     $> module unload apps/relion/4.0.1/gpu/cuda-13.5
     $> module list
     No modules loaded
@@ -326,7 +326,7 @@ Modulefiles can contain help messages. To access a modulefile's help:
     ```bash
     $> module list
     Currently Loaded Modules:
-      1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5 
+      1) miniconda3/py312_26.9.4-0   2) gcc/11.5.0   3) cuda/13.5   4) openmpi/5.0.3/gcc-11.5.0   5) apps/relion/4.0.1/gpu/cuda-13.5
     $> module purge
     $> module list
     No modules loaded

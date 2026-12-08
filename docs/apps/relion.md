@@ -1,6 +1,6 @@
 # Relion
 
-<!-- TODO(el9): `module avail apps/relion` below is real output (tem-login01-el9, 2026-12-08). The `module list` / `which relion` outputs in step 2–3 were adapted by hand — replace with real output. -->
+<!-- `module avail apps/relion`, `module list` and `which relion` below are real output (tem-login01-el9, 2026-12-08). -->
 
 RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stand-alone program that uses an empirical Bayesian approach to refine 3D reconstructions or 2D class averages in electron cryo-microscopy (cryo-EM).
 
@@ -32,7 +32,7 @@ RELION (for REgularised LIkelihood OptimisatioN, pronounced "rely-on") is a stan
     $> module list
 
     Currently Loaded Modules:
-        1) gcc/11.5.0   2) cuda/13.5   3) openmpi/5.0.3/gcc-11.5.0   4) apps/relion/4.0.1/gpu/cuda-13.5
+        1) miniconda3/py312_26.9.4-0   2) gcc/11.5.0   3) cuda/13.5   4) openmpi/5.0.3/gcc-11.5.0   5) apps/relion/4.0.1/gpu/cuda-13.5
 
     ```
 
