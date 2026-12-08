@@ -6,7 +6,7 @@ specific resources allocated by the scheduler when available. Scripts can also b
 
 ## **Basics of a Job Script**
 
-<!-- TODO(el9): /tem/el9/samples does NOT exist on tem-vm (ls, 2026-12-08) — create /tem/el9/samples/hello_c.c or change the MPI example below. -->
+<!-- /tem/el9/samples/hello_c.c exists on tem-vm (ls on tem-login01-el9, 2026-12-08). -->
 Sample basic PBS scripts are shown below:
 
 !!! example "PBS Job Scripts"
