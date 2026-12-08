@@ -176,11 +176,12 @@ TBD
 ???+ note "ModulePaths for IMOD"
 
     ```bash
-    apps/imod/5.1.1/gpu/cuda-12.6
+    apps/imod/5.1.13/gpu/cuda-12.8
     ```
 
-!!! warning "Not yet available on the el9 cluster"
-    This tool is installed only on the al9 cluster for now. Contact support through the GSDC DigitalHub Portal if you need it on el9.
+???+ tip "Remarks on IMOD"
+
+    IMOD is built with CUDA 12, so it comes only in the CUDA 12.8 flavour (there is no 13.5 module).
 
 ## **IsoNet**
 
