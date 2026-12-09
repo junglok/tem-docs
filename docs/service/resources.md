@@ -9,15 +9,17 @@ Overall architecture of GSDC TEM Computing and Storage Resources (including Data
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| __tem-login01-el9.sdfarm.kr__ | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)             | Login, job submission, CryoSPARC master |
-| __tem-login02-el9.sdfarm.kr__ | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)             | Login, job submission, CryoSPARC master |
+| __tem-login01-el9.sdfarm.kr__ | AMD EPYC 9655, 40 vCPUs, 314GB Memory (virtual machine)             | Login, job submission, CryoSPARC master |
+| __tem-login02-el9.sdfarm.kr__ | AMD EPYC 9655, 40 vCPUs, 314GB Memory (virtual machine)             | Login, job submission, CryoSPARC master |
 
+
+<!-- Login, DTN and batch server values: nproc, free -g and lscpu on tem-login01/02-el9, tem-dm01-el9 and tem-ce01-el9, 2026-12-09. -->
 
 ## Data Transfer(Mover) Servers
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| __tem-dm01-el9.sdfarm.kr__   | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)                | SFTP (Globus: in preparation) |
+| __tem-dm01-el9.sdfarm.kr__   | AMD EPYC 9655, 40 vCPUs, 314GB Memory (virtual machine)                | SFTP (Globus: in preparation) |
 | tem-dtn-el7                | Intel Xeon 2.7GHz 18Core * 2CPUs, 384GB Memory<br>(only visible to CryoEM sites)                      | Rclone, GridFTP       |
 
 
@@ -25,7 +27,7 @@ Overall architecture of GSDC TEM Computing and Storage Resources (including Data
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| tem-ce01-el9           | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)                    | OpenPBS 23.06 batch scheduler |
+| tem-ce01-el9           | AMD EPYC 9655, 40 vCPUs, 314GB Memory (virtual machine)                    | OpenPBS 23.06 batch scheduler |
 
 
 ## Computing Resources
