@@ -273,7 +273,7 @@ On the login nodes (`tem-login01-el9`, `tem-login02-el9`) and the data transfer 
 
 ### **Session lock**
 
-A tmux session **locks itself after 30 minutes without input**, to protect a terminal you left unattended.
+A tmux session **locks itself after 60 minutes without input**, to protect a terminal you left unattended.
 You can also lock it at any time with **`Ctrl-b`** then **`X`** (capital X).
 
 To unlock, enter the same two factors as for an SSH login: your **password**, then the **6-digit OTP code** from your authenticator app.

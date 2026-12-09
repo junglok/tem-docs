@@ -61,7 +61,7 @@ Include your **UserID**, the **login node** you tried, and your **public IP addr
 
 **In short:** unlock it with your **password and OTP code**, the same two factors as for an SSH login.
 
-On the login and data transfer nodes your SSH session runs inside tmux, which locks the session after **30 minutes** without input
+On the login and data transfer nodes your SSH session runs inside tmux, which locks the session after **60 minutes** without input
 (or immediately with `Ctrl-b` then `X`). A locked session looks like this:
 
 ```bash

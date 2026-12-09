@@ -30,7 +30,7 @@ On Linux/Mac, use the built-in `ssh` command to connect to GSDC TEM login server
 
 !!! info "A tmux session opens automatically"
 
-    On the login and data transfer nodes, every interactive SSH login starts inside a new **tmux** session, and the session locks itself after 30 minutes without input. See [Utilities — TMUX](../service/util.md#tmux) for how to unlock it, reattach to it, or turn the automatic start off.
+    On the login and data transfer nodes, every interactive SSH login starts inside a new **tmux** session, and the session locks itself after 60 minutes without input. See [Utilities — TMUX](../service/util.md#tmux) for how to unlock it, reattach to it, or turn the automatic start off.
 
 !!! warning "Repeated login failures lock your access"
 
