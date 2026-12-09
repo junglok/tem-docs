@@ -1,7 +1,7 @@
 # **Globus Connect Personal – Installation & Data Transfer Guide**
 
 !!! info "Globus on the el9 cluster"
-    A Globus endpoint on the el9 data transfer node (`tem-dm-el9`) is in preparation.
+    A Globus endpoint on the el9 data transfer node (`tem-dm01-el9`) is in preparation.
     Until it is ready, use the existing **`TEM_Collection@KISTI-GSDC`** described below: it writes to the same `/tem` storage
     (`/tem/home`, `/tem/scratch`, `/tem/archive`) that the el9 cluster uses, so the transferred data is immediately visible on el9.
 

@@ -119,7 +119,7 @@ $> cluster.quota --json | python3 -c 'import json,sys; [print(e["path"], e["quot
 ## **cluster.monitor**
 
 Run the `cluster.monitor` command to watch the utilization of all compute nodes and the jobs currently
-running on them. This tool is available on both login nodes and on the `tem-dm-el9` data transfer node.
+running on them. This tool is available on both login nodes and on the `tem-dm01-el9` data transfer node.
 
 It refreshes automatically every 10 seconds and is interactive. Unlike a plain node listing, it shows
 **per-job host memory and GPU memory**, so you can see how much of what you requested a job is
@@ -260,7 +260,7 @@ and your programs will keep running safely in the background. Later, you can rea
 
 ### **Automatic tmux session at login**
 
-On the login nodes (`tem-login01-el9`, `tem-login02-el9`) and the data transfer node (`tem-dm-el9`), **every interactive SSH login starts a new tmux session** for you.
+On the login nodes (`tem-login01-el9`, `tem-login02-el9`) and the data transfer node (`tem-dm01-el9`), **every interactive SSH login starts a new tmux session** for you.
 
 * Only interactive logins are affected. `scp`, `sftp`, `rsync` and `ssh <node> <command>` are not.
 * When you close the last window of the session (`exit`), the SSH login ends as well.

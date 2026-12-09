@@ -17,7 +17,7 @@ Overall architecture of GSDC TEM Computing and Storage Resources (including Data
 
 | Server Name            | Specification                                                           | Remarks               |
 | ---------------------- | ----------------------------------------------------------------------- | --------------------- |
-| __tem-dm-el9.sdfarm.kr__   | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)                | SFTP (Globus: in preparation) |
+| __tem-dm01-el9.sdfarm.kr__   | AMD x86_64, 40 vCPUs, 314GB Memory (virtual machine)                | SFTP (Globus: in preparation) |
 | tem-dtn-el7                | Intel Xeon 2.7GHz 18Core * 2CPUs, 384GB Memory<br>(only visible to CryoEM sites)                      | Rclone, GridFTP       |
 
 

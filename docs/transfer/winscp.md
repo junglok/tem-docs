@@ -9,7 +9,7 @@ Run the WinSCP.exe you installed in the previous step.
 Click `Tabs` -> `Sites` -> `Site Manager`
 
    * Select SFTP as `File protocol:`.
-   * Enter __`tem-dm-el9.sdfarm.kr`__ as `Host name:`.
+   * Enter __`tem-dm01-el9.sdfarm.kr`__ as `Host name:`.
    * Enter a designated port number as `Port number:`
    * Enter `User name:`
 
@@ -21,7 +21,7 @@ In the advanced dialog, go to `SSH` -> `Authentication` and check all the option
 
 ![winscp-1](../images/winscp-1.png)
 
-Back in the login window, confirm the hostname (__`tem-dm-el9.sdfarm.kr`__), port number, and username. Leave `Password:` blank. Click `Save`, choose a name for this session in the `Site name` field, and click OK.
+Back in the login window, confirm the hostname (__`tem-dm01-el9.sdfarm.kr`__), port number, and username. Leave `Password:` blank. Click `Save`, choose a name for this session in the `Site name` field, and click OK.
 
 ![winscp-2](../images/winscp-2.png)
 
