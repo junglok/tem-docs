@@ -156,6 +156,10 @@ where *node* and *chunk* can be used interchangeably:
 **`<# GPUs/node>`** 
 > the number of GPUs *per node* (optional, defaults to 0)
 
+**`gpu_model=<GPU model>`** 
+> the GPU model of the node (optional, `gpuQ` only). Add it to the chunk to run only on nodes with that GPU, e.g. `select=1:ncpus=8:ngpus=1:mem=64GB:gpu_model=rtxpro6000`.
+> Without it, the job may run on any `gpuQ` node. The value is lower-case and names the GPU family only — see [GPU models](queue.md#gpu-models) for the values.
+
 Together, these specify a *resource chunk*. Homogeneous resource chunks are the most common case, but 
 *heterogeneous* selection statements can be built from multiple chunks separated by a **+** (examples below).
 
@@ -176,6 +180,16 @@ for example, a `cpuQ` node accepts at most `ncpus=40` and `mem=353GB`, and a `gp
 *  2 28-core GPU nodes (`gpuQ`), each running 2 MPI ranks, 2 GPUs, and 300 GB memory (4 GPUs total, with 4 MPI ranks). Only the MIG nodes `tem-gpu[05-12]-el9` have 2 GPUs (two 48GB MIG instances) per node.
    ```pre
    select=2:ncpus=28:mpiprocs=2:ngpus=2:mem=300GB
+   ```
+
+*  1 GPU on an RTX PRO 6000 node (`gpuQ`), 8 cores and 64 GB memory.
+   ```pre
+   select=1:ncpus=8:ngpus=1:mem=64GB:gpu_model=rtxpro6000
+   ```
+
+*  1 GPU on an A100 node (`gpuQ`), 8 cores and 64 GB memory. A100 nodes are not in service yet — until they are added, this job stays queued (`Q`).
+   ```pre
+   select=1:ncpus=8:ngpus=1:mem=64GB:gpu_model=a100
    ```
 
 *  A heterogeneous selection (`cpuQ`), 2 40-core nodes each with 40 MPI ranks, and 2 40-core nodes each with 4 MPI ranks and 10 OpenMP threads

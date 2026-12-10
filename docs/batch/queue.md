@@ -39,14 +39,33 @@ A chunk asking for more than any node in the queue provides (e.g., `ncpus=48` or
     **QueueName** : gpuQ
 
     **Assigned Computing Resources**
-    > * tem-gpu[01-04]-el9 : AMD x86_64 (virtual machine), 28 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`), one NVIDIA RTX PRO 6000 Blackwell 96GB, MIG disabled — 1 GPU per node (`ngpus=1`, 96GB)
-    > * tem-gpu[05-12]-el9 : AMD x86_64 (virtual machine), 28 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`), one NVIDIA RTX PRO 6000 Blackwell 96GB split into two `2g.48gb` MIG instances — 2 GPUs per node (`ngpus=2`, 48GB each)
+    > * tem-gpu[01-04]-el9 : AMD x86_64 (virtual machine), 28 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`), one NVIDIA RTX PRO 6000 Blackwell 96GB, MIG disabled — 1 GPU per node (`ngpus=1`, 96GB), `gpu_model=rtxpro6000`
+    > * tem-gpu[05-12]-el9 : AMD x86_64 (virtual machine), 28 cores schedulable (`ncpus=`), up to 353GB memory per node (`mem=`), one NVIDIA RTX PRO 6000 Blackwell 96GB split into two `2g.48gb` MIG instances — 2 GPUs per node (`ngpus=2`, 48GB each), `gpu_model=rtxpro6000`
 
     **Remarks** : Total 336 CPU cores, 20 schedulable GPUs on 12 physical cards (4 × 96GB + 16 × 48GB MIG instances), 12 nodes
 
     <!-- Values: qstat -Q and cluster.monitor --once on tem-login01-el9, 2026-12-08. TODO(el9): tem-gpu01–04 are on hold with MIG off (automation-9 PLAN M5-14) — update this when they are partitioned too. -->
 
 ---
+
+## **GPU models** { #gpu-models }
+
+`gpuQ` nodes carry a `gpu_model` value. Add `gpu_model=<value>` to the `select` statement to run only on that GPU; without it, a job may run on any `gpuQ` node.
+
+| `gpu_model` | GPU | Nodes |
+|---|---|---|
+| `rtxpro6000` | NVIDIA RTX PRO 6000 Blackwell 96GB | `tem-gpu[01-12]-el9` |
+| `a100` | NVIDIA A100 PCIe 40GB or 80GB | not in service yet — a job requesting it stays queued (`Q`) until these nodes are added |
+
+```pre
+#PBS -q gpuQ
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64GB:gpu_model=rtxpro6000
+```
+
+* The value is lower-case and must match exactly — `gpu_model=RTXPRO6000` or `gpu_model=a100-80gb` matches no node, and the job waits forever. Check the reason with `qstat -f <JOB ID> | grep comment`.
+* The value names the GPU family only, not the memory: a GPU (`ngpus=1`) on a MIG node is one instance, smaller than the card (see below). Use [the node list](#gpuq) for the memory each node gives a job.
+
+<!-- Values: automation-9 PLAN M5-16 (2026-12-10, roles/openpbs gpu_model — set on tem-gpu01–12, job test passed). TODO(el9): when the A100 nodes join gpuQ, add them to the node list above and drop "not in service yet". -->
 
 ## **MIG (Multi-Instance GPU)**
 
